@@ -42,20 +42,20 @@ h1{font-size:26px;margin:0;letter-spacing:-.02em}
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
 pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
 .foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
-</style></head><body><div class="wrap"><div data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-strike="0.25" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="1.008">
+</style></head><body><div class="wrap"><div data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-strike="0.25" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="1.007">
 <p><a href="../">← all markets</a></p>
 <h1 style="font-size:22px;margin:10px 0 4px">Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?</h1>
 <p class="tag">OPEN · closes 2026-12-10T00:00:00Z</p>
-<p class="big" data-role="pct">33%</p>
+<p class="big" data-role="pct">34%</p>
 <p class="tag">model-implied probability of YES</p>
-<div class="quote"><div class="qy" data-role="yes">YES 33¢</div><div class="qn" data-role="no">NO 67¢</div></div>
-<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,4.0 560.0,86.0"/></svg>
+<div class="quote"><div class="qy" data-role="yes">YES 34¢</div><div class="qn" data-role="no">NO 66¢</div></div>
+
 <p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
-<div class="kv"><span>Spot</span><b data-role="spot">$0.23512525</b></div>
+<div class="kv"><span>Spot</span><b data-role="spot">$0.23616123</b></div>
 <div class="kv"><span>Strike</span><b>$0.25</b></div>
-<div class="kv"><span>Time left</span><b data-role="left">7d 1h</b></div>
-<div class="kv"><span>Vol (30d, annualised)</span><b>1.008</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">7d 2h</b></div>
+<div class="kv"><span>Vol (30d, annualised)</span><b>1.007</b></div>
 </div>
 <p class="tag">Resolution rule: <code>JUP >= 0.25</code>
 at <code>2026-12-10T00:00:00Z</code>, read from the Jupiter on-chain price for
@@ -69,7 +69,13 @@ Odds are a lognormal model estimate, not a tradable quote. Every resolution is h
   var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
   if(!cards.length) return;
   var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
-  function ncdf(x){ return 0.5*(1+Math.erf(x/Math.SQRT2)); }
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
   function prob(S,K,sig,sec,op){
     if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
     var t=sec/(365*24*3600);
