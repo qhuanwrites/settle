@@ -22,6 +22,14 @@ h1{font-size:26px;margin:0;letter-spacing:-.02em}
 .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 .bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
 .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
 .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
 .open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
@@ -113,6 +121,11 @@ def build(here, spec, state):
 <p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
 reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
 No committee, no discretion, no "trust us".</p>
+<div class="steps">
+<div class="step"><b>1 · the rule is public first</b><span>Strike, comparator, deadline and price source are fixed before the market opens.</span></div>
+<div class="step"><b>2 · the price comes with a slot</b><span>Jupiter's on-chain aggregator returns the Solana slot the quote was computed at, cross-checked against a second source.</span></div>
+<div class="step"><b>3 · the record is hashed</b><span>The resolution record is published with its SHA-256 digest, so anyone can prove it was not edited afterwards.</span></div>
+</div>
 <div class="stats"><div><b>{len(markets)}</b>markets</div><div><b>{len(resolved)}</b>resolved</div>
 <div><b>{state.get('updated','—')[11:16]} UTC</b>last update</div></div>
 {''.join(cards)}"""
@@ -142,7 +155,9 @@ Change one digit and the hash changes.</p></div>"""
 <p class="tag">{'RESOLVED' if done else 'OPEN'} · closes {html.escape(m['deadline'])}</p>
 <p class="big">{pct}%</p>
 <p class="tag">model-implied probability of YES</p>
+<div class="quote"><div class="qy">YES {pct}¢</div><div class="qn">NO {100-pct}¢</div></div>
 {spark(s.get('history') or [])}
+<p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
 <div class="kv"><span>Spot</span><b>{money(s.get('spot'))}</b></div>
 <div class="kv"><span>Strike</span><b>{money(float(m['threshold']))}</b></div>
