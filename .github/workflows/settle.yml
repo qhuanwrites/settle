@@ -33,10 +33,18 @@ jobs:
           git add data web
           if git diff --cached --quiet; then
             echo "no change"
-          else
-            git commit -m "tick: capture prices, resolve due markets"
-            git push
+            exit 0
           fi
+          git commit -m "tick: capture prices, resolve due markets"
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "push failed after retries"
+          exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
