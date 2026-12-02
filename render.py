@@ -82,6 +82,55 @@ def spark(hist, w=560, h=90):
             f'<polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="{d}"/></svg>')
 
 
+LIVE_JS = """
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
+  if(!cards.length) return;
+  var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
+  function ncdf(x){ return 0.5*(1+Math.erf(x/Math.SQRT2)); }
+  function prob(S,K,sig,sec,op){
+    if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
+    var t=sec/(365*24*3600);
+    if(S<=0||K<=0) return 0.5;
+    var p=ncdf(Math.log(S/K)/(sig*Math.sqrt(t)));
+    return op==='>=' ? p : 1-p;
+  }
+  function left(sec){
+    if(sec<=0) return 'closed';
+    var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+    if(d) return d+'d '+h+'h'; if(h) return h+'h '+m+'m'; return m+'m';
+  }
+  function money(v){
+    if(v>=1000) return '$'+v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+    if(v>=1) return '$'+v.toFixed(4).replace(/0+$/,'').replace(/\\.$/,'');
+    return '$'+v.toFixed(8).replace(/0+$/,'');
+  }
+  fetch('https://api.jup.ag/price/v3?ids='+mints.join(','))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var now=Date.now();
+      cards.forEach(function(c){
+        var row=d[c.dataset.mint]; if(!row||!row.usdPrice) return;
+        var S=row.usdPrice, K=parseFloat(c.dataset.strike);
+        var sig=parseFloat(c.dataset.sigma||'0.9');
+        var sec=(new Date(c.dataset.deadline).getTime()-now)/1000;
+        var pct=Math.round(prob(S,K,sig,sec,c.dataset.op||'>=')*100);
+        function set(role,val){ var e=c.querySelector('[data-role="'+role+'"]'); if(e) e.textContent=val; }
+        set('pct',pct+'%'); set('yes','YES '+pct+'¢'); set('no','NO '+(100-pct)+'¢');
+        set('spot','spot '+money(S)); set('left',left(sec));
+        var b=c.querySelector('[data-role="bar"]'); if(b) b.style.width=pct+'%';
+      });
+      [].forEach.call(document.querySelectorAll('[data-live]'),function(e){
+        e.textContent='live · '+new Date().toISOString().slice(11,16)+' UTC';
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+"""
+
+
 def page(title, body):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -90,7 +139,7 @@ def page(title, body):
 <style>{CSS}</style></head><body><div class="wrap">{body}
 <p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
 Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
-</div></body></html>"""
+</div>{LIVE_JS}</body></html>"""
 
 
 def build(here, spec, state):
@@ -111,11 +160,11 @@ def build(here, spec, state):
         if done:
             o = s["proof"]["outcome"]
             outcome = f' <b class="{"yes" if o=="YES" else "no"}">{o}</b>'
-        cards.append(f"""<div class="m"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
-<div class="row">{pill}{outcome}<span class="pct">{pct}%</span>
-<div class="bar"><i style="width:{pct}%"></i></div>
-<span>spot {money(s.get('spot'))}</span><span>strike {money(float(m['threshold']))}</span>
-<span>{left(s.get('seconds_left', 0))}</span></div></div>""")
+        cards.append(f"""<div class="m" data-mint="{m['jup_mint']}" data-strike="{m['threshold']}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
+<div class="row">{pill}{outcome}<span class="pct" data-role="pct">{pct}%</span>
+<div class="bar"><i data-role="bar" style="width:{pct}%"></i></div>
+<span data-role="spot">spot {money(s.get('spot'))}</span><span>strike {money(float(m['threshold']))}</span>
+<span data-role="left">{left(s.get('seconds_left', 0))}</span></div></div>""")
 
     body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
 <span style="margin-left:auto"><a href="./create.html">Create a market →</a></span></header>
@@ -128,7 +177,8 @@ No committee, no discretion, no "trust us".</p>
 <div class="step"><b>3 · the record is hashed</b><span>The resolution record is published with its SHA-256 digest, so anyone can prove it was not edited afterwards.</span></div>
 </div>
 <div class="stats"><div><b>{len(markets)}</b>markets</div><div><b>{len(resolved)}</b>resolved</div>
-<div><b>{state.get('updated','—')[11:16]} UTC</b>last update</div></div>
+<div><b>{state.get('updated','—')[11:16]} UTC</b>last update</div>
+<div><b data-live>live</b>prices</div></div>
 {''.join(cards)}"""
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("Settle — prediction markets that resolve themselves", body))
@@ -142,6 +192,10 @@ No committee, no discretion, no "trust us".</p>
         if done:
             pr = s["proof"]
             src = "\n".join(json.dumps(x, indent=1) for x in pr["sources"])
+            body_only = {k: v for k, v in pr.items() if k != "digest"}
+            os.makedirs(os.path.join(out, "proofs"), exist_ok=True)
+            with open(os.path.join(out, "proofs", m["id"] + ".json"), "w", encoding="utf-8") as pf:
+                json.dump(body_only, pf, ensure_ascii=False, indent=1, sort_keys=True)
             proof = f"""<div class="proof"><h3>Resolution proof</h3>
 <p class="big {'yes' if pr['outcome']=='YES' else 'no'}">{pr['outcome']}</p>
 <p>Rule: <code>{html.escape(pr['rule'])}</code></p>
@@ -149,26 +203,29 @@ No committee, no discretion, no "trust us".</p>
 · resolved {html.escape(pr['resolved_at'])}</p>
 <p>Digest <code>{pr['digest']}</code></p>
 <pre>{html.escape(src)}</pre>
-<p style="margin-top:10px">Re-check it: the digest is <code>sha256</code> of the record with sorted keys and no spaces.
-Change one digit and the hash changes.</p></div>"""
-        body = f"""<p><a href="../">← all markets</a></p>
+<p style="margin-top:10px">Check it yourself — the record is published as
+<a href="../proofs/{m['id']}.json">proofs/{m['id']}.json</a>:</p>
+<pre>python -c "import json,hashlib;d=json.load(open('{m['id']}.json'));print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"</pre>
+<p style="margin-top:10px">That prints the digest above. Change one digit of the record and it does not.</p></div>"""
+        body = f"""<div data-mint="{m['jup_mint']}" data-strike="{m['threshold']}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}">
+<p><a href="../">← all markets</a></p>
 <h1 style="font-size:22px;margin:10px 0 4px">{html.escape(m['question'])}</h1>
 <p class="tag">{'RESOLVED' if done else 'OPEN'} · closes {html.escape(m['deadline'])}</p>
-<p class="big">{pct}%</p>
+<p class="big" data-role="pct">{pct}%</p>
 <p class="tag">model-implied probability of YES</p>
-<div class="quote"><div class="qy">YES {pct}¢</div><div class="qn">NO {100-pct}¢</div></div>
+<div class="quote"><div class="qy" data-role="yes">YES {pct}¢</div><div class="qn" data-role="no">NO {100-pct}¢</div></div>
 {spark(s.get('history') or [])}
 <p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
-<div class="kv"><span>Spot</span><b>{money(s.get('spot'))}</b></div>
+<div class="kv"><span>Spot</span><b data-role="spot">{money(s.get('spot'))}</b></div>
 <div class="kv"><span>Strike</span><b>{money(float(m['threshold']))}</b></div>
-<div class="kv"><span>Time left</span><b>{left(s.get('seconds_left', 0))}</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">{left(s.get('seconds_left', 0))}</b></div>
 <div class="kv"><span>Vol (30d, annualised)</span><b>{s.get('sigma','—')}</b></div>
 </div>
 <p class="tag">Resolution rule: <code>{html.escape(m['asset'])} {m.get('comparator','>=')} {m['threshold']:g}</code>
 at <code>{html.escape(m['deadline'])}</code>, read from the Jupiter on-chain price for
 <code>{html.escape(m['jup_mint'])}</code> and cross-checked against Coingecko.</p>
-{proof}"""
+{proof}</div>"""
         with open(os.path.join(out, "m", m["id"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page(m["question"], body))
 
