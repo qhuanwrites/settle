@@ -46,15 +46,15 @@ pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:1
 <p><a href="../">← all markets</a></p>
 <h1 style="font-size:22px;margin:10px 0 4px">Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?</h1>
 <p class="tag">OPEN · closes 2026-12-17T00:00:00Z</p>
-<p class="big" data-role="pct">19%</p>
+<p class="big" data-role="pct">20%</p>
 <p class="tag">model-implied probability of YES</p>
-<div class="quote"><div class="qy" data-role="yes">YES 19¢</div><div class="qn" data-role="no">NO 81¢</div></div>
-<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,4.0 560.0,86.0"/></svg>
+<div class="quote"><div class="qy" data-role="yes">YES 20¢</div><div class="qn" data-role="no">NO 80¢</div></div>
+
 <p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
-<div class="kv"><span>Spot</span><b data-role="spot">$0.00000214</b></div>
+<div class="kv"><span>Spot</span><b data-role="spot">$0.00000215</b></div>
 <div class="kv"><span>Strike</span><b>$0.0000025</b></div>
-<div class="kv"><span>Time left</span><b data-role="left">14d 1h</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">14d 2h</b></div>
 <div class="kv"><span>Vol (30d, annualised)</span><b>0.9</b></div>
 </div>
 <p class="tag">Resolution rule: <code>BONK >= 2.5e-06</code>
@@ -69,7 +69,13 @@ Odds are a lognormal model estimate, not a tradable quote. Every resolution is h
   var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
   if(!cards.length) return;
   var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
-  function ncdf(x){ return 0.5*(1+Math.erf(x/Math.SQRT2)); }
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
   function prob(S,K,sig,sec,op){
     if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
     var t=sec/(365*24*3600);
