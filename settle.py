@@ -15,7 +15,30 @@ import urllib.request
 
 JUP = "https://api.jup.ag/price/v3?ids="
 CG = "https://api.coingecko.com/api/v3"
+RPC = "https://api.mainnet-beta.solana.com"
 UA = {"User-Agent": "settle-resolver/1.0"}
+
+
+def rpc(method, params):
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    req = urllib.request.Request(RPC, data=body, headers={
+        "Content-Type": "application/json", "User-Agent": "settle-resolver/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def slot_time(slot):
+    """Ask the chain when that slot was produced, so the timestamp is not ours to invent."""
+    if not slot:
+        return None
+    try:
+        res = rpc("getBlockTime", [int(slot)])
+        ts = res.get("result")
+        if ts:
+            return dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat(timespec="seconds")
+    except Exception:
+        pass
+    return None
 
 
 def get_json(url, timeout=30, tries=3):
@@ -39,9 +62,18 @@ def parse_ts(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def head_slot():
+    """The chain's own clock at capture time, independent of any price API."""
+    try:
+        return rpc("getSlot", [{"commitment": "confirmed"}]).get("result")
+    except Exception:
+        return None
+
+
 def jup_prices(mints):
     """One call for every mint: live price plus the Solana slot it was computed at."""
     d = get_json(JUP + ",".join(mints))
+    hs = head_slot()
     out = {}
     for mint in mints:
         row = d.get(mint) or {}
@@ -50,6 +82,7 @@ def jup_prices(mints):
                 "source": "jupiter",
                 "price": float(row["usdPrice"]),
                 "slot": row.get("blockId"),
+                "head_slot": hs,
                 "captured_at": now_utc().isoformat(timespec="seconds"),
             }
     return out
@@ -104,21 +137,26 @@ def sha(obj):
     return hashlib.sha256(canonical(obj)).hexdigest()
 
 
-def resolve(market, cap, extra):
+def resolve(market, cap, extra, strike):
     """Turn a captured price into an outcome plus the proof we publish."""
     price = cap["price"]
-    thr = float(market["threshold"])
+    thr = float(strike)
     op = market.get("comparator", ">=")
     yes = price >= thr if op == ">=" else price <= thr
+    rule = (f"{market['asset']} {op} {thr:g} at {market['deadline']}")
+    if market.get("reference") == "auto":
+        rule = (f"{market['asset']} {op} its opening price {thr:g} at {market['deadline']}")
     proof = {
         "market": market["id"],
         "question": market["question"],
-        "rule": f"{market['asset']} {op} {thr:g} at {market['deadline']}",
+        "rule": rule,
         "outcome": "YES" if yes else "NO",
         "price": price,
         "threshold": thr,
         "sources": [cap] + extra,
         "resolved_at": now_utc().isoformat(timespec="seconds"),
+        "chain_time": slot_time(cap.get("head_slot")),
+        "quote_slot_time": slot_time(cap.get("slot")),
     }
     proof["digest"] = sha(proof)
     return proof
@@ -162,17 +200,26 @@ def main():
             time.sleep(1.2)
         deadline = parse_ts(m["deadline"])
         left = (deadline - now).total_seconds()
+        if m.get("reference") == "auto":
+            if st.get("ref_price") is None:
+                st["ref_price"] = cap["price"]
+                st["ref_slot"] = cap.get("slot")
+                st["ref_at"] = now.isoformat(timespec="seconds")
+            strike = float(st["ref_price"])
+        else:
+            strike = float(m["threshold"])
+        st["strike"] = strike
         st["spot"] = cap["price"]
         st["slot"] = cap.get("slot")
         st["sigma"] = round(vols[m["cg_id"]], 3)
-        st["prob"] = round(implied_prob(cap["price"], float(m["threshold"]), st["sigma"], left,
+        st["prob"] = round(implied_prob(cap["price"], strike, st["sigma"], left,
                                         m.get("comparator", ">=")), 4)
         st["seconds_left"] = int(left)
         st["history"] = (st.get("history") or [])[-287:] + [
             {"t": now.isoformat(timespec="seconds"), "p": cap["price"], "q": st["prob"]}]
         if st["status"] == "open" and left <= 0:
             st["status"] = "resolved"
-            st["proof"] = resolve(m, cap, extra)
+            st["proof"] = resolve(m, cap, extra, strike)
             print("RESOLVED", mid, st["proof"]["outcome"], cap["price"])
         print(f"{mid:28s} spot={cap['price']:<12.4f} p={st['prob']:.3f} left={int(left)}s")
 
