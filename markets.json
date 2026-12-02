@@ -1,0 +1,124 @@
+{
+ "markets": [
+  {
+   "id": "sol-72-dec05",
+   "question": "Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "threshold": 72.0,
+   "deadline": "2026-12-05T00:00:00Z"
+  },
+  {
+   "id": "sol-78-dec05",
+   "question": "Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "threshold": 78.0,
+   "deadline": "2026-12-05T00:00:00Z"
+  },
+  {
+   "id": "sol-75-dec10",
+   "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "threshold": 75.0,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "sol-65-dec10",
+   "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": "<=",
+   "threshold": 65.0,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "sol-80-dec17",
+   "question": "Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "threshold": 80.0,
+   "deadline": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "jup-025-dec10",
+   "question": "Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?",
+   "asset": "JUP",
+   "jup_mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "cg_id": "jupiter-exchange-solana",
+   "comparator": ">=",
+   "threshold": 0.25,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "jup-030-dec17",
+   "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
+   "asset": "JUP",
+   "jup_mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "cg_id": "jupiter-exchange-solana",
+   "comparator": ">=",
+   "threshold": 0.3,
+   "deadline": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "jto-025-dec10",
+   "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
+   "asset": "JTO",
+   "jup_mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "cg_id": "jito-governance-token",
+   "comparator": ">=",
+   "threshold": 0.25,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "pyth-0055-dec10",
+   "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
+   "asset": "PYTH",
+   "jup_mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "cg_id": "pyth-network",
+   "comparator": ">=",
+   "threshold": 0.055,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "wif-015-dec10",
+   "question": "Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?",
+   "asset": "WIF",
+   "jup_mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "cg_id": "dogwifcoin",
+   "comparator": ">=",
+   "threshold": 0.15,
+   "deadline": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "bonk-25e6-dec17",
+   "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
+   "asset": "BONK",
+   "jup_mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "cg_id": "bonk",
+   "comparator": ">=",
+   "threshold": 2.5e-06,
+   "deadline": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "jitosol-100-dec17",
+   "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
+   "asset": "JitoSOL",
+   "jup_mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "cg_id": "jito-staked-sol",
+   "comparator": ">=",
+   "threshold": 100.0,
+   "deadline": "2026-12-17T00:00:00Z"
+  }
+ ]
+}
