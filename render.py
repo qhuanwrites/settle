@@ -158,6 +158,7 @@ def build(here, spec, state):
     cards = []
     for m in markets:
         s = st.get(m["id"], {})
+        strike_v = s.get("strike") if s.get("strike") is not None else m.get("threshold", 0)
         p = s.get("prob")
         pct = 0 if p is None else round(p * 100)
         done = s.get("status") == "resolved"
@@ -166,10 +167,10 @@ def build(here, spec, state):
         if done:
             o = s["proof"]["outcome"]
             outcome = f' <b class="{"yes" if o=="YES" else "no"}">{o}</b>'
-        cards.append(f"""<div class="m" data-mint="{m['jup_mint']}" data-strike="{m['threshold']}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
+        cards.append(f"""<div class="m" data-mint="{m['jup_mint']}" data-strike="{strike_v}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
 <div class="row">{pill}{outcome}<span class="pct" data-role="pct">{pct}%</span>
 <div class="bar"><i data-role="bar" style="width:{pct}%"></i></div>
-<span data-role="spot">spot {money(s.get('spot'))}</span><span>strike {money(float(m['threshold']))}</span>
+<span data-role="spot">spot {money(s.get('spot'))}</span><span>strike {money(strike_v)}</span>
 <span data-role="left">{left(s.get('seconds_left', 0))}</span></div></div>""")
 
     body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
@@ -191,6 +192,7 @@ No committee, no discretion, no "trust us".</p>
 
     for m in markets:
         s = st.get(m["id"], {})
+        strike_v = s.get("strike") if s.get("strike") is not None else m.get("threshold", 0)
         p = s.get("prob")
         pct = 0 if p is None else round(p * 100)
         done = s.get("status") == "resolved"
@@ -205,15 +207,23 @@ No committee, no discretion, no "trust us".</p>
             proof = f"""<div class="proof"><h3>Resolution proof</h3>
 <p class="big {'yes' if pr['outcome']=='YES' else 'no'}">{pr['outcome']}</p>
 <p>Rule: <code>{html.escape(pr['rule'])}</code></p>
-<p>Captured price: <b>{money(pr['price'])}</b> · Solana slot <b>{pr['sources'][0].get('slot')}</b>
-· resolved {html.escape(pr['resolved_at'])}</p>
+<p>Captured price: <b>{money(pr['price'])}</b> · read at {html.escape(pr['resolved_at'])}</p>
+<p class="tag">Chain head at that moment: slot <b>{pr['sources'][0].get('head_slot') or '—'}</b>
+({html.escape(str(pr.get('chain_time') or '—'))}). The Jupiter quote itself was computed at slot
+<b>{pr['sources'][0].get('slot')}</b> ({html.escape(str(pr.get('quote_slot_time') or '—'))}) — both timestamps come from the chain, not from this server.</p>
 <p>Digest <code>{pr['digest']}</code></p>
 <pre>{html.escape(src)}</pre>
 <p style="margin-top:10px">Check it yourself — the record is published as
 <a href="../proofs/{m['id']}.json">proofs/{m['id']}.json</a>:</p>
 <pre>python -c "import json,hashlib;d=json.load(open('{m['id']}.json'));print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"</pre>
 <p style="margin-top:10px">That prints the digest above. Change one digit of the record and it does not.</p></div>"""
-        body = f"""<div data-mint="{m['jup_mint']}" data-strike="{m['threshold']}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}">
+        ref_note = ""
+        if m.get("reference") == "auto":
+            ref_note = (" The strike is the price captured when this market opened ("
+                        + html.escape(str(s.get("ref_at"))) + ", slot "
+                        + html.escape(str(s.get("ref_slot")))
+                        + "), so the rule could not be moved after the fact.")
+        body = f"""<div data-mint="{m['jup_mint']}" data-strike="{strike_v}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}">
 <p><a href="../">← all markets</a></p>
 <h1 style="font-size:22px;margin:10px 0 4px">{html.escape(m['question'])}</h1>
 <p class="tag">{'RESOLVED' if done else 'OPEN'} · closes {html.escape(m['deadline'])}</p>
@@ -224,13 +234,13 @@ No committee, no discretion, no "trust us".</p>
 <p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
 <div class="kv"><span>Spot</span><b data-role="spot">{money(s.get('spot'))}</b></div>
-<div class="kv"><span>Strike</span><b>{money(float(m['threshold']))}</b></div>
+<div class="kv"><span>{'Opening price' if m.get('reference')=='auto' else 'Strike'}</span><b>{money(strike_v)}</b></div>
 <div class="kv"><span>Time left</span><b data-role="left">{left(s.get('seconds_left', 0))}</b></div>
 <div class="kv"><span>Vol (30d, annualised)</span><b>{s.get('sigma','—')}</b></div>
 </div>
-<p class="tag">Resolution rule: <code>{html.escape(m['asset'])} {m.get('comparator','>=')} {m['threshold']:g}</code>
+<p class="tag">Resolution rule: <code>{html.escape(m['asset'])} {m.get('comparator','>=')} {strike_v:g}</code>
 at <code>{html.escape(m['deadline'])}</code>, read from the Jupiter on-chain price for
-<code>{html.escape(m['jup_mint'])}</code> and cross-checked against Coingecko.</p>
+<code>{html.escape(m['jup_mint'])}</code> and cross-checked against Coingecko.{ref_note}</p>
 {proof}</div>"""
         with open(os.path.join(out, "m", m["id"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page(m["question"], body))
