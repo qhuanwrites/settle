@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create a market — Settle</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+<p><a href="./">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 6px">Create a market</h1>
+<p class="lead">Pick an asset, a strike and a deadline. You get the exact JSON rule the resolver will follow —
+paste it into <code>markets.json</code> in a pull request, and the market goes live on the next tick.</p>
+<div class="m">
+<div class="grid" style="margin-top:0">
+<div class="kv"><span>Asset</span>
+<select id="asset" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px">
+<option value="SOL|So11111111111111111111111111111111111111112|solana">SOL</option>
+<option value="JUP|JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|jupiter-exchange-solana">JUP</option>
+<option value="JTO|jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL|jito-governance-token">JTO</option>
+<option value="PYTH|HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3|pyth-network">PYTH</option>
+<option value="WIF|EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm|dogwifcoin">WIF</option>
+<option value="BONK|DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|bonk">BONK</option>
+</select></div>
+<div class="kv"><span>Condition</span>
+<select id="op" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px">
+<option value="&gt;=">at or above</option><option value="&lt;=">at or below</option></select></div>
+<div class="kv"><span>Strike (USD)</span>
+<input id="strike" value="75" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px"></div>
+<div class="kv"><span>Deadline (UTC)</span>
+<input id="deadline" value="2026-12-24T00:00:00Z" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px"></div>
+</div>
+<pre id="out" style="margin-top:4px"></pre>
+<p style="margin-top:14px"><a id="pr" href="#" target="_blank" rel="noopener">Open a pull request with this rule →</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+  const [sym,mint,cg]=$('asset').value.split('|');
+  const op=$('op').value, strike=parseFloat($('strike').value||'0');
+  const dl=$('deadline').value.trim();
+  const id=(sym+'-'+String(strike).replace('.','')+'-'+dl.slice(5,10).replace('-','')).toLowerCase();
+  const q='Will '+sym+' be at or '+(op==='>='?'above':'below')+' $'+strike+' at '+dl.replace('T',' ').replace(':00Z','')+' UTC?';
+  const rule={id,question:q,asset:sym,jup_mint:mint,cg_id:cg,comparator:op,threshold:strike,deadline:dl};
+  const txt=JSON.stringify(rule,null,1);
+  $('out').textContent=txt;
+  const body=encodeURIComponent('New market:\n\n```json\n'+txt+'\n```\n');
+  $('pr').href='https://github.com/qhuanwrites/settle/issues/new?title='+encodeURIComponent('Market: '+id)+'&body='+body;
+}
+['asset','op','strike','deadline'].forEach(i=>$(i).addEventListener('input',build));
+build();
+</script>
+
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div></body></html>
