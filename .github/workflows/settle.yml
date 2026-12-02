@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Capture prices and resolve what is due
         run: python settle.py
+      - name: Re-hash every published resolution
+        run: python verify.py
       - name: Commit the new state
         run: |
           git config user.name "settle-bot"
