@@ -37,6 +37,16 @@ Two kinds of market are supported: an **absolute** strike (`SOL >= 75`) and a **
 tick and frozen into the rule, with the slot it was read at — so a market can be opened without knowing the
 price in advance and still cannot be moved afterwards.
 
+## Model vs history
+
+Every market carries a model probability. [`calibrate.py`](calibrate.py) asks the same question the other way
+round: over the last 180 daily closes of that asset (Coingecko), how often did it actually move at least as far
+as the strike requires in the time that is left? The two numbers are published side by side on
+[`/calibration.html`](https://qhuanwrites.github.io/settle/calibration.html), including the gap.
+
+The model is drift-free, so a trending asset is exactly where the two disagree — today BONK is the outlier
+(model 47%, history 26%). That gap is the model's blind spot, and it is on the page rather than in a footnote.
+
 ## Why this exists
 
 Prediction markets live or die on resolution. Every market that has ever been disputed — "what counts as
@@ -50,6 +60,7 @@ price comes with a slot number.
 | --- | --- |
 | `markets.json` | the market specs — the only thing a market creator edits |
 | `settle.py` | captures prices, resolves due markets, writes `data/state.json` |
+| `calibrate.py` | compares every open market's model probability with the asset's own 180-day history |
 | `render.py` | builds the static site in `web/` |
 | `verify.py` | re-hashes every published resolution and fails if one was edited |
 | `.github/workflows/settle.yml` | runs every 10 minutes on GitHub Actions and redeploys Pages |
