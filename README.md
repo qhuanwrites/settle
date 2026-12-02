@@ -84,6 +84,10 @@ Volatility is the asset's own 30-day realised volatility, not a guess.
 It is a *model*, not a quote. The point of the board is that the resolution rule is exact even when the
 probability is approximate.
 
+The board also refreshes itself in the browser: every page pulls the live Jupiter price on load, so the spot
+and the odds are current even between the ten-minute ticks. The scheduled job is what makes the *record* —
+the resolution, the slot and the digest — not what makes the page move.
+
 ## Status
 
 Live board: https://qhuanwrites.github.io/settle/
