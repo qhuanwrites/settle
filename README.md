@@ -2,6 +2,10 @@
 
 **Prediction markets that resolve themselves — and prove it.**
 
+![Settle demo](docs/demo.gif)
+
+*30-second walkthrough: [docs/demo.mp4](docs/demo.mp4) · live board: https://qhuanwrites.github.io/settle/*
+
 Every market is a plain JSON rule about a Solana price:
 
 ```json
