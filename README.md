@@ -1,0 +1,69 @@
+# Settle
+
+**Prediction markets that resolve themselves — and prove it.**
+
+Every market is a plain JSON rule about a Solana price:
+
+```json
+{
+  "id": "sol-75-dec10",
+  "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
+  "asset": "SOL",
+  "jup_mint": "So11111111111111111111111111111111111111112",
+  "comparator": ">=",
+  "threshold": 75.0,
+  "deadline": "2026-12-10T00:00:00Z"
+}
+```
+
+When the deadline passes, the resolver:
+
+1. reads the price from **Jupiter's on-chain aggregator** and keeps the **Solana slot** it was computed at,
+2. cross-checks it against a second source,
+3. writes a resolution record (price, slot, sources, timestamp),
+4. hashes the record with SHA-256 and publishes the digest next to the outcome.
+
+Anyone can re-hash the record and check that nothing was edited after the fact. There is no committee, no
+discretion and no "trust us" — the rule is public before the outcome is known, and the evidence is public after.
+
+## Why this exists
+
+Prediction markets live or die on resolution. Every market that has ever been disputed — "what counts as
+'above'?", "which exchange?", "what if the API is down?" — lost users that never came back. Settle makes the
+rule machine-readable *before* the market opens, so the only thing left to argue about is the price, and the
+price comes with a slot number.
+
+## What's in the box
+
+| file | what it does |
+| --- | --- |
+| `markets.json` | the market specs — the only thing a market creator edits |
+| `settle.py` | captures prices, resolves due markets, writes `data/state.json` |
+| `render.py` | builds the static site in `web/` |
+| `.github/workflows/settle.yml` | runs every 10 minutes on GitHub Actions and redeploys Pages |
+
+No server, no database, no cron box: the whole product is a repo plus a scheduled job.
+
+## Run it yourself
+
+```bash
+python settle.py          # capture prices, resolve what is due, rebuild web/
+open web/index.html
+```
+
+Python 3.10+. No dependencies outside the standard library.
+
+## The odds
+
+The number next to each market is a lognormal model estimate — the same shape a pm-AMM prices towards:
+the further spot is from the strike, and the less time is left, the closer the odds get to 0 or 1.
+Volatility is the asset's own 30-day realised volatility, not a guess.
+
+It is a *model*, not a quote. The point of the board is that the resolution rule is exact even when the
+probability is approximate.
+
+## Status
+
+Live board: https://qhuanwrites.github.io/settle/
+
+Built for the Solana Foundation *Perps and Prediction Markets* hackathon, December 2026.
