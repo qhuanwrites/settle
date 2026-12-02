@@ -1,0 +1,160 @@
+"""Static site for Settle: market board, market pages, and the proof pages."""
+
+import html
+import json
+import os
+
+CSS = """
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+"""
+
+
+def money(v):
+    if v is None:
+        return "—"
+    if v >= 1000:
+        return f"${v:,.2f}"
+    if v >= 1:
+        return f"${v:.4f}".rstrip("0").rstrip(".")
+    return f"${v:.8f}".rstrip("0").rstrip(".")
+
+
+def left(sec):
+    if sec <= 0:
+        return "closed"
+    d, r = divmod(int(sec), 86400)
+    h, r = divmod(r, 3600)
+    m = r // 60
+    if d:
+        return f"{d}d {h}h"
+    if h:
+        return f"{h}h {m}m"
+    return f"{m}m"
+
+
+def spark(hist, w=560, h=90):
+    pts = [x["p"] for x in hist if x.get("p")]
+    if len(pts) < 2:
+        return ""
+    lo, hi = min(pts), max(pts)
+    rng = (hi - lo) or (hi * 0.01 or 1)
+    step = w / (len(pts) - 1)
+    d = " ".join(f"{i*step:.1f},{h - (p-lo)/rng*(h-8) - 4:.1f}" for i, p in enumerate(pts))
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" preserveAspectRatio="none">'
+            f'<polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="{d}"/></svg>')
+
+
+def page(title, body):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>{CSS}</style></head><body><div class="wrap">{body}
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div></body></html>"""
+
+
+def build(here, spec, state):
+    out = os.path.join(here, "web")
+    os.makedirs(os.path.join(out, "m"), exist_ok=True)
+    markets = spec["markets"]
+    st = state["markets"]
+    resolved = [m for m in markets if st.get(m["id"], {}).get("status") == "resolved"]
+
+    cards = []
+    for m in markets:
+        s = st.get(m["id"], {})
+        p = s.get("prob")
+        pct = 0 if p is None else round(p * 100)
+        done = s.get("status") == "resolved"
+        pill = '<span class="pill res">RESOLVED</span>' if done else '<span class="pill open">OPEN</span>'
+        outcome = ""
+        if done:
+            o = s["proof"]["outcome"]
+            outcome = f' <b class="{"yes" if o=="YES" else "no"}">{o}</b>'
+        cards.append(f"""<div class="m"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
+<div class="row">{pill}{outcome}<span class="pct">{pct}%</span>
+<div class="bar"><i style="width:{pct}%"></i></div>
+<span>spot {money(s.get('spot'))}</span><span>strike {money(float(m['threshold']))}</span>
+<span>{left(s.get('seconds_left', 0))}</span></div></div>""")
+
+    body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span></header>
+<p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
+reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
+No committee, no discretion, no "trust us".</p>
+<div class="stats"><div><b>{len(markets)}</b>markets</div><div><b>{len(resolved)}</b>resolved</div>
+<div><b>{state.get('updated','—')[11:16]} UTC</b>last update</div></div>
+{''.join(cards)}"""
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page("Settle — prediction markets that resolve themselves", body))
+
+    for m in markets:
+        s = st.get(m["id"], {})
+        p = s.get("prob")
+        pct = 0 if p is None else round(p * 100)
+        done = s.get("status") == "resolved"
+        proof = ""
+        if done:
+            pr = s["proof"]
+            src = "\n".join(json.dumps(x, indent=1) for x in pr["sources"])
+            proof = f"""<div class="proof"><h3>Resolution proof</h3>
+<p class="big {'yes' if pr['outcome']=='YES' else 'no'}">{pr['outcome']}</p>
+<p>Rule: <code>{html.escape(pr['rule'])}</code></p>
+<p>Captured price: <b>{money(pr['price'])}</b> · Solana slot <b>{pr['sources'][0].get('slot')}</b>
+· resolved {html.escape(pr['resolved_at'])}</p>
+<p>Digest <code>{pr['digest']}</code></p>
+<pre>{html.escape(src)}</pre>
+<p style="margin-top:10px">Re-check it: the digest is <code>sha256</code> of the record with sorted keys and no spaces.
+Change one digit and the hash changes.</p></div>"""
+        body = f"""<p><a href="../">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 4px">{html.escape(m['question'])}</h1>
+<p class="tag">{'RESOLVED' if done else 'OPEN'} · closes {html.escape(m['deadline'])}</p>
+<p class="big">{pct}%</p>
+<p class="tag">model-implied probability of YES</p>
+{spark(s.get('history') or [])}
+<div class="grid">
+<div class="kv"><span>Spot</span><b>{money(s.get('spot'))}</b></div>
+<div class="kv"><span>Strike</span><b>{money(float(m['threshold']))}</b></div>
+<div class="kv"><span>Time left</span><b>{left(s.get('seconds_left', 0))}</b></div>
+<div class="kv"><span>Vol (30d, annualised)</span><b>{s.get('sigma','—')}</b></div>
+</div>
+<p class="tag">Resolution rule: <code>{html.escape(m['asset'])} {m.get('comparator','>=')} {m['threshold']:g}</code>
+at <code>{html.escape(m['deadline'])}</code>, read from the Jupiter on-chain price for
+<code>{html.escape(m['jup_mint'])}</code> and cross-checked against Coingecko.</p>
+{proof}"""
+        with open(os.path.join(out, "m", m["id"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(page(m["question"], body))
+
+    with open(os.path.join(out, "state.json"), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
