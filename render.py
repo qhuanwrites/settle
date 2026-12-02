@@ -148,6 +148,43 @@ Odds are a lognormal model estimate, not a tradable quote. Every resolution is h
 </div>{LIVE_JS}</body></html>"""
 
 
+def calib_body(cal):
+    rows = sorted(cal.get("rows", []), key=lambda r: -abs((r["model"] or 0) - (r["history"] or 0)))
+    trs = []
+    for r in rows:
+        h = r.get("history")
+        gap = None if h is None else r["model"] - h
+        cls = "yes" if (gap is not None and gap > 0) else "no"
+        gtxt = "—" if gap is None else f'<b class="{cls}">{gap:+d}</b>'
+        trs.append(f"""<tr><td><a href="./m/{r['id']}.html">{html.escape(r['question'])}</a></td>
+<td class="num">{r['horizon_days']:g}d</td><td class="num">{r['need_pct']:+.2f}%</td>
+<td class="num"><b>{r['model']}%</b></td><td class="num">{'—' if h is None else str(h) + '%'}</td>
+<td class="num">{gtxt}</td><td class="num tag">{r['samples']}</td></tr>""")
+    gap = cal.get("mean_gap")
+    return f"""<p><a href="./">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 6px">Model vs history</h1>
+<p class="lead">Every market on the board carries a model probability. History can answer the same question
+the other way round: over the last {cal.get('window_days', 180)} days, how often did this asset actually move
+at least this much in this many days? If the two numbers disagree, one of them is wrong — and that is worth
+publishing rather than hiding.</p>
+<div class="stats"><div><b>{cal.get('n', 0)}</b>markets compared</div>
+<div><b>{gap if gap is not None else '—'} pts</b>mean gap</div>
+<div><b>{cal.get('window_days', 180)}d</b>history window</div>
+<div><b>{html.escape(str(cal.get('generated', '—'))[11:16])} UTC</b>computed</div></div>
+<div class="m" style="overflow-x:auto">
+<style>.num{{text-align:right;font-variant-numeric:tabular-nums}}</style>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead><tr style="text-align:left;color:#8fa3bf">
+<th style="padding:6px 8px">Market</th><th class="num">Left</th><th class="num">Move needed</th>
+<th class="num">Model</th><th class="num">History</th><th class="num">Gap</th><th class="num">Windows</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table></div>
+<p class="tag">History is the share of overlapping windows in the last {cal.get('window_days', 180)} daily
+closes of the same asset (Coingecko) in which the price moved at least as far as the strike requires. The model
+is drift-free: it assumes returns are symmetric around zero. When an asset has been trending, the model will
+sit above history on the upside and below it on the downside — that gap is the model's blind spot, not a bug
+we are hiding. Windows overlap, so the counts are not independent samples.</p>"""
+
+
 def build(here, spec, state):
     out = os.path.join(here, "web")
     os.makedirs(os.path.join(out, "m"), exist_ok=True)
@@ -174,7 +211,7 @@ def build(here, spec, state):
 <span data-role="left">{left(s.get('seconds_left', 0))}</span></div></div>""")
 
     body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
-<span style="margin-left:auto"><a href="./create.html">Create a market →</a></span></header>
+<span style="margin-left:auto"><a href="./calibration.html">Model vs history →</a> &nbsp; <a href="./create.html">Create a market →</a></span></header>
 <p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
 reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
 No committee, no discretion, no "trust us".</p>
@@ -250,6 +287,13 @@ at <code>{html.escape(m['deadline'])}</code>, read from the Jupiter on-chain pri
 
     with open(os.path.join(out, "create.html"), "w", encoding="utf-8") as f:
         f.write(page("Create a market — Settle", CREATE))
+
+    cal_path = os.path.join(here, "data", "calibration.json")
+    if os.path.exists(cal_path):
+        with open(cal_path, encoding="utf-8") as f:
+            cal = json.load(f)
+        with open(os.path.join(out, "calibration.html"), "w", encoding="utf-8") as f:
+            f.write(page("Settle — model vs history", calib_body(cal)))
 
 
 CREATE = """
