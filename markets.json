@@ -121,6 +121,26 @@
    "deadline": "2026-12-17T00:00:00Z"
   },
   {
+   "id": "sol-71-dec03",
+   "question": "Will SOL be at or above $71.00 at 2026-12-03 00:00 UTC?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "threshold": 71.0,
+   "deadline": "2026-12-03T00:00:00Z"
+  },
+  {
+   "id": "sol-up-dec03",
+   "question": "Will SOL be higher at 2026-12-03 00:00 UTC than when this market opened?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "reference": "auto",
+   "deadline": "2026-12-03T00:00:00Z"
+  },
+  {
    "id": "sol-up-dec09",
    "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "asset": "SOL",
