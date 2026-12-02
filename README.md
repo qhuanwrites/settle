@@ -23,12 +23,19 @@ Every market is a plain JSON rule about a Solana price:
 When the deadline passes, the resolver:
 
 1. reads the price from **Jupiter's on-chain aggregator** and keeps the **Solana slot** it was computed at,
-2. cross-checks it against a second source,
-3. writes a resolution record (price, slot, sources, timestamp),
-4. hashes the record with SHA-256 and publishes the digest next to the outcome.
+2. asks the chain itself (`getSlot`, `getBlockTime`) what slot the network was on at that moment, so the
+   timestamp is not ours to invent,
+3. cross-checks the price against a second source,
+4. writes a resolution record (price, both slots, chain timestamps, sources),
+5. hashes the record with SHA-256 and publishes the digest next to the outcome.
 
 Anyone can re-hash the record and check that nothing was edited after the fact. There is no committee, no
 discretion and no "trust us" — the rule is public before the outcome is known, and the evidence is public after.
+
+Two kinds of market are supported: an **absolute** strike (`SOL >= 75`) and a **relative** one
+(`SOL higher than when this market opened`). For the relative kind the opening price is captured on the first
+tick and frozen into the rule, with the slot it was read at — so a market can be opened without knowing the
+price in advance and still cannot be moved afterwards.
 
 ## Why this exists
 
