@@ -20,6 +20,14 @@ h1{font-size:26px;margin:0;letter-spacing:-.02em}
 .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 .bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
 .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
 .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
 .open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
@@ -38,56 +46,61 @@ pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:1
 <p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
 reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
 No committee, no discretion, no "trust us".</p>
+<div class="steps">
+<div class="step"><b>1 · the rule is public first</b><span>Strike, comparator, deadline and price source are fixed before the market opens.</span></div>
+<div class="step"><b>2 · the price comes with a slot</b><span>Jupiter's on-chain aggregator returns the Solana slot the quote was computed at, cross-checked against a second source.</span></div>
+<div class="step"><b>3 · the record is hashed</b><span>The resolution record is published with its SHA-256 digest, so anyone can prove it was not edited afterwards.</span></div>
+</div>
 <div class="stats"><div><b>12</b>markets</div><div><b>0</b>resolved</div>
-<div><b>21:35 UTC</b>last update</div></div>
+<div><b>21:31 UTC</b>last update</div></div>
 <div class="m"><p class="q"><a href="./m/sol-72-dec05.html">Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">46%</span>
-<div class="bar"><i style="width:46%"></i></div>
-<span>spot $71.6601</span><span>strike $72</span>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">52%</span>
+<div class="bar"><i style="width:52%"></i></div>
+<span>spot $72.1522</span><span>strike $72</span>
 <span>2d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-78-dec05.html">Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">4%</span>
-<div class="bar"><i style="width:4%"></i></div>
-<span>spot $71.6601</span><span>strike $78</span>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">5%</span>
+<div class="bar"><i style="width:5%"></i></div>
+<span>spot $72.1522</span><span>strike $78</span>
 <span>2d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-75-dec10.html">Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">30%</span>
-<div class="bar"><i style="width:30%"></i></div>
-<span>spot $71.6601</span><span>strike $75</span>
-<span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-65-dec10.html">Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">13%</span>
-<div class="bar"><i style="width:13%"></i></div>
-<span>spot $71.6601</span><span>strike $65</span>
-<span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-80-dec17.html">Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">19%</span>
-<div class="bar"><i style="width:19%"></i></div>
-<span>spot $71.6601</span><span>strike $80</span>
-<span>14d 2h</span></div></div><div class="m"><p class="q"><a href="./m/jup-025-dec10.html">Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?</a></p>
 <div class="row"><span class="pill open">OPEN</span><span class="pct">33%</span>
 <div class="bar"><i style="width:33%"></i></div>
-<span>spot $0.23514004</span><span>strike $0.25</span>
+<span>spot $72.1522</span><span>strike $75</span>
+<span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-65-dec10.html">Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">12%</span>
+<div class="bar"><i style="width:12%"></i></div>
+<span>spot $72.1522</span><span>strike $65</span>
+<span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/sol-80-dec17.html">Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">20%</span>
+<div class="bar"><i style="width:20%"></i></div>
+<span>spot $72.1522</span><span>strike $80</span>
+<span>14d 2h</span></div></div><div class="m"><p class="q"><a href="./m/jup-025-dec10.html">Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">34%</span>
+<div class="bar"><i style="width:34%"></i></div>
+<span>spot $0.23616123</span><span>strike $0.25</span>
 <span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/jup-030-dec17.html">Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?</a></p>
 <div class="row"><span class="pill open">OPEN</span><span class="pct">11%</span>
 <div class="bar"><i style="width:11%"></i></div>
-<span>spot $0.23514004</span><span>strike $0.3</span>
+<span>spot $0.23616123</span><span>strike $0.3</span>
 <span>14d 2h</span></div></div><div class="m"><p class="q"><a href="./m/jto-025-dec10.html">Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?</a></p>
 <div class="row"><span class="pill open">OPEN</span><span class="pct">26%</span>
 <div class="bar"><i style="width:26%"></i></div>
-<span>spot $0.23094489</span><span>strike $0.25</span>
+<span>spot $0.2299532</span><span>strike $0.25</span>
 <span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/pyth-0055-dec10.html">Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">17%</span>
-<div class="bar"><i style="width:17%"></i></div>
-<span>spot $0.04871193</span><span>strike $0.055</span>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">19%</span>
+<div class="bar"><i style="width:19%"></i></div>
+<span>spot $0.04877567</span><span>strike $0.055</span>
 <span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/wif-015-dec10.html">Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?</a></p>
 <div class="row"><span class="pill open">OPEN</span><span class="pct">27%</span>
 <div class="bar"><i style="width:27%"></i></div>
-<span>spot $0.13867512</span><span>strike $0.15</span>
+<span>spot $0.13875837</span><span>strike $0.15</span>
 <span>7d 2h</span></div></div><div class="m"><p class="q"><a href="./m/bonk-25e6-dec17.html">Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?</a></p>
-<div class="row"><span class="pill open">OPEN</span><span class="pct">18%</span>
-<div class="bar"><i style="width:18%"></i></div>
-<span>spot $0.00000212</span><span>strike $0.0000025</span>
+<div class="row"><span class="pill open">OPEN</span><span class="pct">20%</span>
+<div class="bar"><i style="width:20%"></i></div>
+<span>spot $0.00000215</span><span>strike $0.0000025</span>
 <span>14d 2h</span></div></div><div class="m"><p class="q"><a href="./m/jitosol-100-dec17.html">Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?</a></p>
 <div class="row"><span class="pill open">OPEN</span><span class="pct">38%</span>
 <div class="bar"><i style="width:38%"></i></div>
-<span>spot $94.6039</span><span>strike $100</span>
+<span>spot $94.827</span><span>strike $100</span>
 <span>14d 2h</span></div></div>
 <p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
 Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
