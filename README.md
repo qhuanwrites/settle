@@ -44,6 +44,23 @@ price comes with a slot number.
 
 No server, no database, no cron box: the whole product is a repo plus a scheduled job.
 
+## Create a market
+
+Open https://qhuanwrites.github.io/settle/create.html, pick an asset, a strike and a deadline, and the page
+writes the exact JSON rule for you — then opens a GitHub issue with it. The rule is public before the outcome
+is known, which is the whole point.
+
+## Use it as an API
+
+The board is also a JSON feed, refreshed every 10 minutes:
+
+```
+https://qhuanwrites.github.io/settle/state.json
+```
+
+Each market carries `spot`, `slot`, `prob`, `seconds_left` and — once resolved — the full `proof` object with
+its digest. Any wallet, bot or front end can read it without a key.
+
 ## Run it yourself
 
 ```bash
