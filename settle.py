@@ -50,7 +50,7 @@ def jup_prices(mints):
                 "source": "jupiter",
                 "price": float(row["usdPrice"]),
                 "slot": row.get("blockId"),
-                "as_of": row.get("createdAt"),
+                "captured_at": now_utc().isoformat(timespec="seconds"),
             }
     return out
 
