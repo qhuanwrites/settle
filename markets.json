@@ -119,6 +119,46 @@
    "comparator": ">=",
    "threshold": 100.0,
    "deadline": "2026-12-17T00:00:00Z"
+  },
+  {
+   "id": "sol-up-dec09",
+   "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
+   "asset": "SOL",
+   "jup_mint": "So11111111111111111111111111111111111111112",
+   "cg_id": "solana",
+   "comparator": ">=",
+   "reference": "auto",
+   "deadline": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "jup-up-dec09",
+   "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
+   "asset": "JUP",
+   "jup_mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "cg_id": "jupiter-exchange-solana",
+   "comparator": ">=",
+   "reference": "auto",
+   "deadline": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "jto-up-dec16",
+   "question": "Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?",
+   "asset": "JTO",
+   "jup_mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "cg_id": "jito-governance-token",
+   "comparator": ">=",
+   "reference": "auto",
+   "deadline": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "bonk-up-dec16",
+   "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
+   "asset": "BONK",
+   "jup_mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "cg_id": "bonk",
+   "comparator": ">=",
+   "reference": "auto",
+   "deadline": "2026-12-16T00:00:00Z"
   }
  ]
 }
