@@ -40,6 +40,7 @@ price comes with a slot number.
 | `markets.json` | the market specs — the only thing a market creator edits |
 | `settle.py` | captures prices, resolves due markets, writes `data/state.json` |
 | `render.py` | builds the static site in `web/` |
+| `verify.py` | re-hashes every published resolution and fails if one was edited |
 | `.github/workflows/settle.yml` | runs every 10 minutes on GitHub Actions and redeploys Pages |
 
 No server, no database, no cron box: the whole product is a repo plus a scheduled job.
