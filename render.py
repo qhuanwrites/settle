@@ -117,7 +117,8 @@ def build(here, spec, state):
 <span>spot {money(s.get('spot'))}</span><span>strike {money(float(m['threshold']))}</span>
 <span>{left(s.get('seconds_left', 0))}</span></div></div>""")
 
-    body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span></header>
+    body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
+<span style="margin-left:auto"><a href="./create.html">Create a market →</a></span></header>
 <p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
 reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
 No committee, no discretion, no "trust us".</p>
@@ -173,3 +174,53 @@ at <code>{html.escape(m['deadline'])}</code>, read from the Jupiter on-chain pri
 
     with open(os.path.join(out, "state.json"), "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
+
+    with open(os.path.join(out, "create.html"), "w", encoding="utf-8") as f:
+        f.write(page("Create a market — Settle", CREATE))
+
+
+CREATE = """
+<p><a href="./">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 6px">Create a market</h1>
+<p class="lead">Pick an asset, a strike and a deadline. You get the exact JSON rule the resolver will follow —
+paste it into <code>markets.json</code> in a pull request, and the market goes live on the next tick.</p>
+<div class="m">
+<div class="grid" style="margin-top:0">
+<div class="kv"><span>Asset</span>
+<select id="asset" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px">
+<option value="SOL|So11111111111111111111111111111111111111112|solana">SOL</option>
+<option value="JUP|JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN|jupiter-exchange-solana">JUP</option>
+<option value="JTO|jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL|jito-governance-token">JTO</option>
+<option value="PYTH|HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3|pyth-network">PYTH</option>
+<option value="WIF|EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm|dogwifcoin">WIF</option>
+<option value="BONK|DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263|bonk">BONK</option>
+</select></div>
+<div class="kv"><span>Condition</span>
+<select id="op" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px">
+<option value="&gt;=">at or above</option><option value="&lt;=">at or below</option></select></div>
+<div class="kv"><span>Strike (USD)</span>
+<input id="strike" value="75" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px"></div>
+<div class="kv"><span>Deadline (UTC)</span>
+<input id="deadline" value="2026-12-24T00:00:00Z" style="width:100%;background:#0b1220;color:#e9f0fa;border:1px solid #1d2942;border-radius:8px;padding:8px"></div>
+</div>
+<pre id="out" style="margin-top:4px"></pre>
+<p style="margin-top:14px"><a id="pr" href="#" target="_blank" rel="noopener">Open a pull request with this rule →</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+  const [sym,mint,cg]=$('asset').value.split('|');
+  const op=$('op').value, strike=parseFloat($('strike').value||'0');
+  const dl=$('deadline').value.trim();
+  const id=(sym+'-'+String(strike).replace('.','')+'-'+dl.slice(5,10).replace('-','')).toLowerCase();
+  const q='Will '+sym+' be at or '+(op==='>='?'above':'below')+' $'+strike+' at '+dl.replace('T',' ').replace(':00Z','')+' UTC?';
+  const rule={id,question:q,asset:sym,jup_mint:mint,cg_id:cg,comparator:op,threshold:strike,deadline:dl};
+  const txt=JSON.stringify(rule,null,1);
+  $('out').textContent=txt;
+  const body=encodeURIComponent('New market:\\n\\n```json\\n'+txt+'\\n```\\n');
+  $('pr').href='https://github.com/qhuanwrites/settle/issues/new?title='+encodeURIComponent('Market: '+id)+'&body='+body;
+}
+['asset','op','strike','deadline'].forEach(i=>$(i).addEventListener('input',build));
+build();
+</script>
+"""
