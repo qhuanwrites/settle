@@ -170,7 +170,7 @@ def build(here, spec, state):
         cards.append(f"""<div class="m" data-mint="{m['jup_mint']}" data-strike="{strike_v}" data-op="{m.get('comparator','>=')}" data-deadline="{m['deadline']}" data-sigma="{s.get('sigma',0.9)}"><p class="q"><a href="./m/{m['id']}.html">{html.escape(m['question'])}</a></p>
 <div class="row">{pill}{outcome}<span class="pct" data-role="pct">{pct}%</span>
 <div class="bar"><i data-role="bar" style="width:{pct}%"></i></div>
-<span data-role="spot">spot {money(s.get('spot'))}</span><span>strike {money(strike_v)}</span>
+<span data-role="spot">spot {money(s.get('spot'))}</span><span>{'open' if m.get('reference')=='auto' else 'strike'} {money(strike_v)}</span>
 <span data-role="left">{left(s.get('seconds_left', 0))}</span></div></div>""")
 
     body = f"""<header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
