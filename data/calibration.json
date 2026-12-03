@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T03:19:10Z",
+ "generated": "2026-12-03T03:24:13Z",
  "window_days": 180,
  "rows": [
   {
@@ -7,8 +7,8 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 1.9,
-   "need_pct": 1.43,
-   "model": 38,
+   "need_pct": 1.49,
+   "model": 37,
    "history": 35,
    "samples": 179
   },
@@ -17,7 +17,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 1.9,
-   "need_pct": 9.88,
+   "need_pct": 9.95,
    "model": 2,
    "history": 2,
    "samples": 179
@@ -27,9 +27,9 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 5.65,
+   "need_pct": 5.72,
    "model": 26,
-   "history": 21,
+   "history": 20,
    "samples": 174
   },
   {
@@ -37,8 +37,8 @@
    "asset": "SOL",
    "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 8.43,
-   "model": 15,
+   "need_pct": 8.37,
+   "model": 16,
    "history": 18,
    "samples": 174
   },
@@ -47,8 +47,8 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 13.9,
-   "need_pct": 12.7,
-   "model": 17,
+   "need_pct": 12.77,
+   "model": 16,
    "history": 20,
    "samples": 167
   },
@@ -57,9 +57,9 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 7.93,
-   "model": 29,
-   "history": 32,
+   "need_pct": 7.19,
+   "model": 31,
+   "history": 33,
    "samples": 174
   },
   {
@@ -67,9 +67,9 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
    "horizon_days": 13.9,
-   "need_pct": 29.52,
+   "need_pct": 28.63,
    "model": 10,
-   "history": 11,
+   "history": 12,
    "samples": 167
   },
   {
@@ -77,7 +77,7 @@
    "asset": "JTO",
    "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 9.26,
+   "need_pct": 9.25,
    "model": 25,
    "history": 17,
    "samples": 174
@@ -87,8 +87,8 @@
    "asset": "PYTH",
    "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 12.95,
-   "model": 18,
+   "need_pct": 12.7,
+   "model": 19,
    "history": 24,
    "samples": 174
   },
@@ -97,8 +97,8 @@
    "asset": "WIF",
    "question": "Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?",
    "horizon_days": 6.9,
-   "need_pct": 8.72,
-   "model": 23,
+   "need_pct": 8.83,
+   "model": 25,
    "history": 17,
    "samples": 174
   },
@@ -107,7 +107,7 @@
    "asset": "BONK",
    "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
    "horizon_days": 13.9,
-   "need_pct": 17.76,
+   "need_pct": 17.79,
    "model": 18,
    "history": 16,
    "samples": 167
@@ -117,8 +117,8 @@
    "asset": "JitoSOL",
    "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 13.9,
-   "need_pct": 7.2,
-   "model": 35,
+   "need_pct": 7.26,
+   "model": 34,
    "history": 29,
    "samples": 167
   },
@@ -127,7 +127,7 @@
    "asset": "SOL",
    "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 5.9,
-   "need_pct": 0.42,
+   "need_pct": 0.49,
    "model": 48,
    "history": 40,
    "samples": 175
@@ -137,9 +137,9 @@
    "asset": "JUP",
    "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 5.9,
-   "need_pct": 1.26,
-   "model": 46,
-   "history": 50,
+   "need_pct": 0.57,
+   "model": 48,
+   "history": 51,
    "samples": 175
   },
   {
@@ -157,12 +157,12 @@
    "asset": "BONK",
    "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
    "horizon_days": 12.9,
-   "need_pct": 0.42,
+   "need_pct": 0.44,
    "model": 49,
    "history": 26,
    "samples": 168
   }
  ],
- "mean_gap": 5.9,
+ "mean_gap": 5.8,
  "n": 16
 }
