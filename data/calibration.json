@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T13:29:01Z",
+ "generated": "2026-12-04T13:34:01Z",
  "window_days": 180,
  "rows": [
   {
@@ -7,7 +7,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 0.4,
-   "need_pct": 9.88,
+   "need_pct": 9.57,
    "model": 0,
    "history": 1,
    "samples": 180
@@ -17,7 +17,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 0.4,
-   "need_pct": 19.04,
+   "need_pct": 18.7,
    "model": 0,
    "history": 0,
    "samples": 180
@@ -27,7 +27,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 14.46,
+   "need_pct": 14.14,
    "model": 4,
    "history": 7,
    "samples": 176
@@ -37,9 +37,9 @@
    "asset": "SOL",
    "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 0.8,
-   "model": 46,
-   "history": 37,
+   "need_pct": 1.08,
+   "model": 44,
+   "history": 34,
    "samples": 176
   },
   {
@@ -47,8 +47,8 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.4,
-   "need_pct": 22.09,
-   "model": 4,
+   "need_pct": 21.75,
+   "model": 5,
    "history": 7,
    "samples": 169
   },
@@ -57,7 +57,7 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 10.67,
+   "need_pct": 10.68,
    "model": 21,
    "history": 18,
    "samples": 176
@@ -67,7 +67,7 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.4,
-   "need_pct": 32.8,
+   "need_pct": 32.81,
    "model": 7,
    "history": 5,
    "samples": 169
@@ -77,8 +77,8 @@
    "asset": "JTO",
    "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 28.98,
-   "model": 2,
+   "need_pct": 29.8,
+   "model": 1,
    "history": 2,
    "samples": 176
   },
@@ -87,7 +87,7 @@
    "asset": "PYTH",
    "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 22.85,
+   "need_pct": 23.67,
    "model": 4,
    "history": 5,
    "samples": 176
@@ -97,9 +97,9 @@
    "asset": "WIF",
    "question": "Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.4,
-   "need_pct": 8.96,
-   "model": 22,
-   "history": 14,
+   "need_pct": 9.58,
+   "model": 20,
+   "history": 13,
    "samples": 176
   },
   {
@@ -107,8 +107,8 @@
    "asset": "BONK",
    "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.4,
-   "need_pct": 24.21,
-   "model": 10,
+   "need_pct": 24.68,
+   "model": 9,
    "history": 11,
    "samples": 169
   },
@@ -117,9 +117,9 @@
    "asset": "JitoSOL",
    "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.4,
-   "need_pct": 15.95,
-   "model": 19,
-   "history": 18,
+   "need_pct": 16.33,
+   "model": 18,
+   "history": 17,
    "samples": 169
   },
   {
@@ -127,9 +127,9 @@
    "asset": "SOL",
    "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 4.4,
-   "need_pct": 8.79,
-   "model": 11,
-   "history": 11,
+   "need_pct": 8.48,
+   "model": 12,
+   "history": 12,
    "samples": 177
   },
   {
@@ -137,7 +137,7 @@
    "asset": "JUP",
    "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 4.4,
-   "need_pct": 3.83,
+   "need_pct": 3.84,
    "model": 37,
    "history": 36,
    "samples": 177
@@ -147,9 +147,9 @@
    "asset": "JTO",
    "question": "Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?",
    "horizon_days": 11.4,
-   "need_pct": 20.52,
-   "model": 14,
-   "history": 7,
+   "need_pct": 21.28,
+   "model": 13,
+   "history": 6,
    "samples": 170
   },
   {
@@ -157,8 +157,8 @@
    "asset": "BONK",
    "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
    "horizon_days": 11.4,
-   "need_pct": 5.92,
-   "model": 36,
+   "need_pct": 6.32,
+   "model": 35,
    "history": 19,
    "samples": 170
   }
