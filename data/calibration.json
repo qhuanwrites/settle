@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T17:24:00Z",
+ "generated": "2026-12-04T17:29:00Z",
  "window_days": 180,
  "rows": [
   {
@@ -7,7 +7,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 0.3,
-   "need_pct": 11.54,
+   "need_pct": 11.67,
    "model": 0,
    "history": 0,
    "samples": 180
@@ -17,7 +17,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?",
    "horizon_days": 0.3,
-   "need_pct": 20.83,
+   "need_pct": 20.98,
    "model": 0,
    "history": 0,
    "samples": 180
@@ -27,9 +27,9 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": 16.18,
-   "model": 3,
-   "history": 5,
+   "need_pct": 16.32,
+   "model": 2,
+   "history": 4,
    "samples": 176
   },
   {
@@ -37,7 +37,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": -0.69,
+   "need_pct": -0.81,
    "model": 54,
    "history": 51,
    "samples": 176
@@ -47,7 +47,7 @@
    "asset": "SOL",
    "question": "Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.3,
-   "need_pct": 23.93,
+   "need_pct": 24.08,
    "model": 3,
    "history": 5,
    "samples": 169
@@ -57,7 +57,7 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": 12.95,
+   "need_pct": 13.25,
    "model": 16,
    "history": 14,
    "samples": 176
@@ -67,7 +67,7 @@
    "asset": "JUP",
    "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.3,
-   "need_pct": 35.54,
+   "need_pct": 35.9,
    "model": 5,
    "history": 5,
    "samples": 169
@@ -77,7 +77,7 @@
    "asset": "JTO",
    "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": 34.62,
+   "need_pct": 34.79,
    "model": 1,
    "history": 1,
    "samples": 176
@@ -87,7 +87,7 @@
    "asset": "PYTH",
    "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": 26.73,
+   "need_pct": 26.62,
    "model": 2,
    "history": 3,
    "samples": 176
@@ -97,7 +97,7 @@
    "asset": "WIF",
    "question": "Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?",
    "horizon_days": 5.3,
-   "need_pct": 10.02,
+   "need_pct": 9.83,
    "model": 19,
    "history": 12,
    "samples": 176
@@ -107,7 +107,7 @@
    "asset": "BONK",
    "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.3,
-   "need_pct": 26.03,
+   "need_pct": 25.99,
    "model": 8,
    "history": 10,
    "samples": 169
@@ -117,7 +117,7 @@
    "asset": "JitoSOL",
    "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
    "horizon_days": 12.3,
-   "need_pct": 18.06,
+   "need_pct": 17.96,
    "model": 16,
    "history": 16,
    "samples": 169
@@ -127,8 +127,8 @@
    "asset": "SOL",
    "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 4.3,
-   "need_pct": 10.43,
-   "model": 8,
+   "need_pct": 10.56,
+   "model": 7,
    "history": 8,
    "samples": 177
   },
@@ -137,8 +137,8 @@
    "asset": "JUP",
    "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
    "horizon_days": 4.3,
-   "need_pct": 5.97,
-   "model": 30,
+   "need_pct": 6.25,
+   "model": 29,
    "history": 27,
    "samples": 177
   },
@@ -147,7 +147,7 @@
    "asset": "JTO",
    "question": "Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?",
    "horizon_days": 11.3,
-   "need_pct": 25.79,
+   "need_pct": 25.94,
    "model": 10,
    "history": 2,
    "samples": 170
@@ -157,7 +157,7 @@
    "asset": "BONK",
    "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
    "horizon_days": 11.3,
-   "need_pct": 7.47,
+   "need_pct": 7.44,
    "model": 32,
    "history": 18,
    "samples": 170
