@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-05T00:04:00+00:00",
+ "market": "sol-78-dec05",
+ "outcome": "NO",
+ "price": 57.08626468632253,
+ "question": "Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?",
+ "quote_slot_time": "2026-12-05T00:03:56+00:00",
+ "resolved_at": "2026-12-05T00:04:04+00:00",
+ "rule": "SOL >= 78 at 2026-12-05T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-05T00:04:02+00:00",
+   "head_slot": 477568239,
+   "price": 57.08626468632253,
+   "slot": 477568218,
+   "source": "jupiter"
+  },
+  {
+   "price": 57.02,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 78.0
+}

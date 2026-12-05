@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settle — model vs history</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap"><p><a href="./">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 6px">Model vs history</h1>
+<p class="lead">Every market on the board carries a model probability. History can answer the same question
+the other way round: over the last 180 days, how often did this asset actually move
+at least this much in this many days? If the two numbers disagree, one of them is wrong — and that is worth
+publishing rather than hiding.</p>
+<div class="stats"><div><b>14</b>markets compared</div>
+<div><b>1.0 pts</b>mean gap</div>
+<div><b>180d</b>history window</div>
+<div><b>15:19 UTC</b>computed</div></div>
+<div class="m" style="overflow-x:auto">
+<style>.num{text-align:right;font-variant-numeric:tabular-nums}</style>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead><tr style="text-align:left;color:#8fa3bf">
+<th style="padding:6px 8px">Market</th><th class="num">Left</th><th class="num">Move needed</th>
+<th class="num">Model</th><th class="num">History</th><th class="num">Gap</th><th class="num">Windows</th></tr></thead>
+<tbody><tr><td><a href="./m/bonk-up-dec16.html">Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?</a></td>
+<td class="num">10.4d</td><td class="num">+28.12%</td>
+<td class="num"><b>5%</b></td><td class="num">8%</td>
+<td class="num"><b class="no">-3</b></td><td class="num tag">171</td></tr><tr><td><a href="./m/sol-65-dec10.html">Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">-18.99%</td>
+<td class="num"><b>97%</b></td><td class="num">99%</td>
+<td class="num"><b class="no">-2</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/wif-015-dec10.html">Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">+37.86%</td>
+<td class="num"><b>0%</b></td><td class="num">2%</td>
+<td class="num"><b class="no">-2</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/jitosol-100-dec17.html">Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?</a></td>
+<td class="num">11.4d</td><td class="num">+38.59%</td>
+<td class="num"><b>2%</b></td><td class="num">4%</td>
+<td class="num"><b class="no">-2</b></td><td class="num tag">170</td></tr><tr><td><a href="./m/jto-up-dec16.html">Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?</a></td>
+<td class="num">10.4d</td><td class="num">+54.77%</td>
+<td class="num"><b>2%</b></td><td class="num">0%</td>
+<td class="num"><b class="yes">+2</b></td><td class="num tag">171</td></tr><tr><td><a href="./m/jup-025-dec10.html">Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">+41.14%</td>
+<td class="num"><b>1%</b></td><td class="num">0%</td>
+<td class="num"><b class="yes">+1</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/bonk-25e6-dec17.html">Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?</a></td>
+<td class="num">11.4d</td><td class="num">+50.25%</td>
+<td class="num"><b>1%</b></td><td class="num">0%</td>
+<td class="num"><b class="yes">+1</b></td><td class="num tag">170</td></tr><tr><td><a href="./m/jup-up-dec09.html">Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?</a></td>
+<td class="num">3.4d</td><td class="num">+32.42%</td>
+<td class="num"><b>1%</b></td><td class="num">0%</td>
+<td class="num"><b class="yes">+1</b></td><td class="num tag">178</td></tr><tr><td><a href="./m/sol-75-dec10.html">Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">+37.30%</td>
+<td class="num"><b>0%</b></td><td class="num">0%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/sol-80-dec17.html">Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?</a></td>
+<td class="num">11.4d</td><td class="num">+46.46%</td>
+<td class="num"><b>0%</b></td><td class="num">0%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">170</td></tr><tr><td><a href="./m/jup-030-dec17.html">Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?</a></td>
+<td class="num">11.4d</td><td class="num">+69.37%</td>
+<td class="num"><b>1%</b></td><td class="num">1%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">170</td></tr><tr><td><a href="./m/jto-025-dec10.html">Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">+65.64%</td>
+<td class="num"><b>0%</b></td><td class="num">0%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/pyth-0055-dec10.html">Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?</a></td>
+<td class="num">4.4d</td><td class="num">+46.02%</td>
+<td class="num"><b>0%</b></td><td class="num">0%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">177</td></tr><tr><td><a href="./m/sol-up-dec09.html">Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?</a></td>
+<td class="num">3.4d</td><td class="num">+30.50%</td>
+<td class="num"><b>0%</b></td><td class="num">0%</td>
+<td class="num"><b class="no">+0</b></td><td class="num tag">178</td></tr></tbody></table></div>
+<p class="tag">History is the share of overlapping windows in the last 180 daily
+closes of the same asset (Coingecko) in which the price moved at least as far as the strike requires. The model
+is drift-free: it assumes returns are symmetric around zero. When an asset has been trending, the model will
+sit above history on the upside and below it on the downside — that gap is the model's blind spot, not a bug
+we are hiding. Windows overlap, so the counts are not independent samples.</p>
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
+  if(!cards.length) return;
+  var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
+  function prob(S,K,sig,sec,op){
+    if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
+    var t=sec/(365*24*3600);
+    if(S<=0||K<=0) return 0.5;
+    var p=ncdf(Math.log(S/K)/(sig*Math.sqrt(t)));
+    return op==='>=' ? p : 1-p;
+  }
+  function left(sec){
+    if(sec<=0) return 'closed';
+    var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+    if(d) return d+'d '+h+'h'; if(h) return h+'h '+m+'m'; return m+'m';
+  }
+  function money(v){
+    if(v>=1000) return '$'+v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+    if(v>=1) return '$'+v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    return '$'+v.toFixed(8).replace(/0+$/,'');
+  }
+  fetch('https://api.jup.ag/price/v3?ids='+mints.join(','))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var now=Date.now();
+      cards.forEach(function(c){
+        var row=d[c.dataset.mint]; if(!row||!row.usdPrice) return;
+        var S=row.usdPrice, K=parseFloat(c.dataset.strike);
+        var sig=parseFloat(c.dataset.sigma||'0.9');
+        var sec=(new Date(c.dataset.deadline).getTime()-now)/1000;
+        var pct=Math.round(prob(S,K,sig,sec,c.dataset.op||'>=')*100);
+        function set(role,val){ var e=c.querySelector('[data-role="'+role+'"]'); if(e) e.textContent=val; }
+        set('pct',pct+'%'); set('yes','YES '+pct+'¢'); set('no','NO '+(100-pct)+'¢');
+        set('spot','spot '+money(S)); set('left',left(sec));
+        var b=c.querySelector('[data-role="bar"]'); if(b) b.style.width=pct+'%';
+      });
+      [].forEach.call(document.querySelectorAll('[data-live]'),function(e){
+        e.textContent='live · '+new Date().toISOString().slice(11,16)+' UTC';
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+</body></html>

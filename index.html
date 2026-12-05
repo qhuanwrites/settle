@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settle — prediction markets that resolve themselves</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap"><header><h1>Settle</h1><span class="tag">prediction markets that resolve themselves</span>
+<span style="margin-left:auto"><a href="./calibration.html">Model vs history →</a> &nbsp; <a href="./create.html">Create a market →</a></span></header>
+<p class="lead">Every market here is a JSON rule about a Solana price. When the clock runs out, the resolver
+reads the price at that moment, records the Solana slot it came from, hashes the record and publishes it.
+No committee, no discretion, no "trust us".</p>
+<div class="steps">
+<div class="step"><b>1 · the rule is public first</b><span>Strike, comparator, deadline and price source are fixed before the market opens.</span></div>
+<div class="step"><b>2 · the price comes with a slot</b><span>Jupiter's on-chain aggregator returns the Solana slot the quote was computed at, cross-checked against a second source.</span></div>
+<div class="step"><b>3 · the record is hashed</b><span>The resolution record is published with its SHA-256 digest, so anyone can prove it was not edited afterwards.</span></div>
+</div>
+<div class="stats"><div><b>18</b>markets</div><div><b>4</b>resolved</div>
+<div><b>15:22 UTC</b>last update</div>
+<div><b data-live>live</b>prices</div></div>
+<div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="72.0" data-op=">=" data-deadline="2026-12-05T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-72-dec05.html">Will SOL be at or above $72.00 at 2026-12-05 00:00 UTC?</a></p>
+<div class="row"><span class="pill res">RESOLVED</span> <b class="no">NO</b><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $72</span>
+<span data-role="left">closed</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="78.0" data-op=">=" data-deadline="2026-12-05T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-78-dec05.html">Will SOL be at or above $78.00 at 2026-12-05 00:00 UTC?</a></p>
+<div class="row"><span class="pill res">RESOLVED</span> <b class="no">NO</b><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $78</span>
+<span data-role="left">closed</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="75.0" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-75-dec10.html">Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $75</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="65.0" data-op="<=" data-deadline="2026-12-10T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-65-dec10.html">Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">96%</span>
+<div class="bar"><i data-role="bar" style="width:96%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $65</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="80.0" data-op=">=" data-deadline="2026-12-17T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-80-dec17.html">Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">1%</span>
+<div class="bar"><i data-role="bar" style="width:1%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $80</span>
+<span data-role="left">11d 8h</span></div></div><div class="m" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-strike="0.25" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="1.226"><p class="q"><a href="./m/jup-025-dec10.html">Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">1%</span>
+<div class="bar"><i data-role="bar" style="width:1%"></i></div>
+<span data-role="spot">spot $0.17807001</span><span>strike $0.25</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-strike="0.3" data-op=">=" data-deadline="2026-12-17T00:00:00Z" data-sigma="1.226"><p class="q"><a href="./m/jup-030-dec17.html">Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">1%</span>
+<div class="bar"><i data-role="bar" style="width:1%"></i></div>
+<span data-role="spot">spot $0.17807001</span><span>strike $0.3</span>
+<span data-role="left">11d 8h</span></div></div><div class="m" data-mint="jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL" data-strike="0.25" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="1.318"><p class="q"><a href="./m/jto-025-dec10.html">Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $0.15110629</span><span>strike $0.25</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3" data-strike="0.055" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="1.174"><p class="q"><a href="./m/pyth-0055-dec10.html">Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $0.03762725</span><span>strike $0.055</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" data-strike="0.15" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="0.9"><p class="q"><a href="./m/wif-015-dec10.html">Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $0.10931337</span><span>strike $0.15</span>
+<span data-role="left">4d 8h</span></div></div><div class="m" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" data-strike="2.5e-06" data-op=">=" data-deadline="2026-12-17T00:00:00Z" data-sigma="0.9"><p class="q"><a href="./m/bonk-25e6-dec17.html">Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">1%</span>
+<div class="bar"><i data-role="bar" style="width:1%"></i></div>
+<span data-role="spot">spot $0.00000167</span><span>strike $0.0000025</span>
+<span data-role="left">11d 8h</span></div></div><div class="m" data-mint="J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn" data-strike="100.0" data-op=">=" data-deadline="2026-12-17T00:00:00Z" data-sigma="0.9"><p class="q"><a href="./m/jitosol-100-dec17.html">Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">2%</span>
+<div class="bar"><i data-role="bar" style="width:2%"></i></div>
+<span data-role="spot">spot $72.451</span><span>strike $100</span>
+<span data-role="left">11d 8h</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="71.0" data-op=">=" data-deadline="2026-12-03T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-71-dec03.html">Will SOL be at or above $71.00 at 2026-12-03 00:00 UTC?</a></p>
+<div class="row"><span class="pill res">RESOLVED</span> <b class="no">NO</b><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>strike $71</span>
+<span data-role="left">closed</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="70.91974466877393" data-op=">=" data-deadline="2026-12-03T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-up-dec03.html">Will SOL be higher at 2026-12-03 00:00 UTC than when this market opened?</a></p>
+<div class="row"><span class="pill res">RESOLVED</span> <b class="no">NO</b><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>open $70.9197</span>
+<span data-role="left">closed</span></div></div><div class="m" data-mint="So11111111111111111111111111111111111111112" data-strike="71.28498401666624" data-op=">=" data-deadline="2026-12-09T00:00:00Z" data-sigma="0.833"><p class="q"><a href="./m/sol-up-dec09.html">Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">0%</span>
+<div class="bar"><i data-role="bar" style="width:0%"></i></div>
+<span data-role="spot">spot $55.2624</span><span>open $71.285</span>
+<span data-role="left">3d 8h</span></div></div><div class="m" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" data-strike="0.23454778603074747" data-op=">=" data-deadline="2026-12-09T00:00:00Z" data-sigma="1.226"><p class="q"><a href="./m/jup-up-dec09.html">Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">1%</span>
+<div class="bar"><i data-role="bar" style="width:1%"></i></div>
+<span data-role="spot">spot $0.17807001</span><span>open $0.23454779</span>
+<span data-role="left">3d 8h</span></div></div><div class="m" data-mint="jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL" data-strike="0.2335992087937854" data-op=">=" data-deadline="2026-12-16T00:00:00Z" data-sigma="1.318"><p class="q"><a href="./m/jto-up-dec16.html">Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">2%</span>
+<div class="bar"><i data-role="bar" style="width:2%"></i></div>
+<span data-role="spot">spot $0.15110629</span><span>open $0.23359921</span>
+<span data-role="left">10d 8h</span></div></div><div class="m" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" data-strike="2.1318493503386545e-06" data-op=">=" data-deadline="2026-12-16T00:00:00Z" data-sigma="0.9"><p class="q"><a href="./m/bonk-up-dec16.html">Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?</a></p>
+<div class="row"><span class="pill open">OPEN</span><span class="pct" data-role="pct">5%</span>
+<div class="bar"><i data-role="bar" style="width:5%"></i></div>
+<span data-role="spot">spot $0.00000167</span><span>open $0.00000213</span>
+<span data-role="left">10d 8h</span></div></div>
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
+  if(!cards.length) return;
+  var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
+  function prob(S,K,sig,sec,op){
+    if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
+    var t=sec/(365*24*3600);
+    if(S<=0||K<=0) return 0.5;
+    var p=ncdf(Math.log(S/K)/(sig*Math.sqrt(t)));
+    return op==='>=' ? p : 1-p;
+  }
+  function left(sec){
+    if(sec<=0) return 'closed';
+    var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+    if(d) return d+'d '+h+'h'; if(h) return h+'h '+m+'m'; return m+'m';
+  }
+  function money(v){
+    if(v>=1000) return '$'+v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+    if(v>=1) return '$'+v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    return '$'+v.toFixed(8).replace(/0+$/,'');
+  }
+  fetch('https://api.jup.ag/price/v3?ids='+mints.join(','))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var now=Date.now();
+      cards.forEach(function(c){
+        var row=d[c.dataset.mint]; if(!row||!row.usdPrice) return;
+        var S=row.usdPrice, K=parseFloat(c.dataset.strike);
+        var sig=parseFloat(c.dataset.sigma||'0.9');
+        var sec=(new Date(c.dataset.deadline).getTime()-now)/1000;
+        var pct=Math.round(prob(S,K,sig,sec,c.dataset.op||'>=')*100);
+        function set(role,val){ var e=c.querySelector('[data-role="'+role+'"]'); if(e) e.textContent=val; }
+        set('pct',pct+'%'); set('yes','YES '+pct+'¢'); set('no','NO '+(100-pct)+'¢');
+        set('spot','spot '+money(S)); set('left',left(sec));
+        var b=c.querySelector('[data-role="bar"]'); if(b) b.style.width=pct+'%';
+      });
+      [].forEach.call(document.querySelectorAll('[data-live]'),function(e){
+        e.textContent='live · '+new Date().toISOString().slice(11,16)+' UTC';
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+</body></html>
