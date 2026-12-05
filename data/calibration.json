@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-05T13:14:00Z",
+ "generated": "2026-12-05T13:19:01Z",
  "window_days": 180,
  "rows": [
   {
    "id": "sol-75-dec10",
    "asset": "SOL",
    "question": "Will SOL be at or above $75.00 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
-   "need_pct": 40.72,
+   "horizon_days": 4.4,
+   "need_pct": 39.03,
    "model": 0,
    "history": 0,
    "samples": 177
@@ -16,8 +16,8 @@
    "id": "sol-65-dec10",
    "asset": "SOL",
    "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
-   "need_pct": -21.96,
+   "horizon_days": 4.4,
+   "need_pct": -20.49,
    "model": 98,
    "history": 99,
    "samples": 177
@@ -26,8 +26,8 @@
    "id": "sol-80-dec17",
    "asset": "SOL",
    "question": "Will SOL be at or above $80.00 at 2026-12-17 00:00 UTC?",
-   "horizon_days": 11.5,
-   "need_pct": 50.1,
+   "horizon_days": 11.4,
+   "need_pct": 48.29,
    "model": 0,
    "history": 0,
    "samples": 170
@@ -36,7 +36,7 @@
    "id": "jup-025-dec10",
    "asset": "JUP",
    "question": "Will JUP be at or above $0.25 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
+   "horizon_days": 4.4,
    "need_pct": 46.17,
    "model": 0,
    "history": 0,
@@ -46,8 +46,8 @@
    "id": "jup-030-dec17",
    "asset": "JUP",
    "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
-   "horizon_days": 11.5,
-   "need_pct": 75.4,
+   "horizon_days": 11.4,
+   "need_pct": 75.41,
    "model": 1,
    "history": 0,
    "samples": 170
@@ -56,8 +56,8 @@
    "id": "jto-025-dec10",
    "asset": "JTO",
    "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
-   "need_pct": 67.32,
+   "horizon_days": 4.4,
+   "need_pct": 67.98,
    "model": 0,
    "history": 0,
    "samples": 177
@@ -66,8 +66,8 @@
    "id": "pyth-0055-dec10",
    "asset": "PYTH",
    "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
-   "need_pct": 51.3,
+   "horizon_days": 4.4,
+   "need_pct": 51.81,
    "model": 0,
    "history": 0,
    "samples": 177
@@ -76,8 +76,8 @@
    "id": "wif-015-dec10",
    "asset": "WIF",
    "question": "Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?",
-   "horizon_days": 4.5,
-   "need_pct": 43.33,
+   "horizon_days": 4.4,
+   "need_pct": 43.89,
    "model": 0,
    "history": 1,
    "samples": 177
@@ -86,8 +86,8 @@
    "id": "bonk-25e6-dec17",
    "asset": "BONK",
    "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
-   "horizon_days": 11.5,
-   "need_pct": 53.25,
+   "horizon_days": 11.4,
+   "need_pct": 54.29,
    "model": 0,
    "history": 0,
    "samples": 170
@@ -96,9 +96,9 @@
    "id": "jitosol-100-dec17",
    "asset": "JitoSOL",
    "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
-   "horizon_days": 11.5,
-   "need_pct": 41.22,
-   "model": 2,
+   "horizon_days": 11.4,
+   "need_pct": 42.48,
+   "model": 1,
    "history": 4,
    "samples": 170
   },
@@ -106,8 +106,8 @@
    "id": "sol-up-dec09",
    "asset": "SOL",
    "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
-   "horizon_days": 3.5,
-   "need_pct": 33.75,
+   "horizon_days": 3.4,
+   "need_pct": 32.14,
    "model": 0,
    "history": 0,
    "samples": 178
@@ -116,7 +116,7 @@
    "id": "jup-up-dec09",
    "asset": "JUP",
    "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
-   "horizon_days": 3.5,
+   "horizon_days": 3.4,
    "need_pct": 37.14,
    "model": 1,
    "history": 0,
@@ -126,8 +126,8 @@
    "id": "jto-up-dec16",
    "asset": "JTO",
    "question": "Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?",
-   "horizon_days": 10.5,
-   "need_pct": 56.34,
+   "horizon_days": 10.4,
+   "need_pct": 56.96,
    "model": 2,
    "history": 0,
    "samples": 171
@@ -136,13 +136,13 @@
    "id": "bonk-up-dec16",
    "asset": "BONK",
    "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
-   "horizon_days": 10.5,
-   "need_pct": 30.68,
+   "horizon_days": 10.4,
+   "need_pct": 31.57,
    "model": 4,
    "history": 6,
    "samples": 171
   }
  ],
- "mean_gap": 0.7,
+ "mean_gap": 0.8,
  "n": 14
 }
