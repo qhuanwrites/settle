@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-10T00:04:02+00:00",
+ "market": "pyth-0055-dec10",
+ "outcome": "NO",
+ "price": 0.042556346800748615,
+ "question": "Will PYTH be at or above $0.055 at 2026-12-10 00:00 UTC?",
+ "quote_slot_time": "2026-12-10T00:03:41+00:00",
+ "resolved_at": "2026-12-10T00:04:09+00:00",
+ "rule": "PYTH >= 0.055 at 2026-12-10T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-10T00:04:02+00:00",
+   "head_slot": 479591292,
+   "price": 0.042556346800748615,
+   "slot": 479591197,
+   "source": "jupiter"
+  },
+  {
+   "price": 0.042525,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 0.055
+}
