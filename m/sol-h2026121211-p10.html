@@ -42,25 +42,48 @@ h1{font-size:26px;margin:0;letter-spacing:-.02em}
 code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
 pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
 .foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
-</style></head><body><div class="wrap"><div data-mint="So11111111111111111111111111111111111111112" data-strike="58.417337731721375" data-op=">=" data-deadline="2026-12-12T11:00:00Z" data-sigma="0.931">
+</style></head><body><div class="wrap"><div data-mint="So11111111111111111111111111111111111111112" data-strike="58.417337731721375" data-op=">=" data-deadline="2026-12-12T11:00:00Z" data-sigma="0.93">
 <p><a href="../">← all markets</a></p>
 <h1 style="font-size:22px;margin:10px 0 4px">Will SOL be at least 1% higher at 11:00 UTC than when this market opened?</h1>
-<p class="tag">OPEN · closes 2026-12-12T11:00:00Z</p>
+<p class="tag">RESOLVED · closes 2026-12-12T11:00:00Z</p>
 <p class="big" data-role="pct">0%</p>
 <p class="tag">model-implied probability of YES</p>
 <div class="quote"><div class="qy" data-role="yes">YES 0¢</div><div class="qn" data-role="no">NO 100¢</div></div>
-<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,86.0 50.9,71.5 101.8,63.1 152.7,58.2 203.6,25.1 254.5,43.1 305.5,52.0 356.4,30.8 407.3,23.3 458.2,4.0 509.1,20.8 560.0,25.6"/></svg>
+<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,86.0 46.7,71.5 93.3,63.1 140.0,58.2 186.7,25.1 233.3,43.1 280.0,52.0 326.7,30.8 373.3,23.3 420.0,4.0 466.7,20.8 513.3,25.6 560.0,45.2"/></svg>
 <p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
 <div class="grid">
-<div class="kv"><span>Spot</span><b data-role="spot">$57.9896</b></div>
+<div class="kv"><span>Spot</span><b data-role="spot">$57.9407</b></div>
 <div class="kv"><span>Opening price</span><b>$58.4173</b></div>
-<div class="kv"><span>Time left</span><b data-role="left">0m</b></div>
-<div class="kv"><span>Vol (30d, annualised)</span><b>0.931</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">closed</b></div>
+<div class="kv"><span>Vol (30d, annualised)</span><b>0.93</b></div>
 </div>
 <p class="tag">Resolution rule: <code>SOL >= 58.4173</code>
 at <code>2026-12-12T11:00:00Z</code>, read from the Jupiter on-chain price for
 <code>So11111111111111111111111111111111111111112</code> and cross-checked against Coingecko. The strike is the price captured when this market opened (2026-12-12T10:04:02+00:00, slot 480564910), so the rule could not be moved after the fact.</p>
-</div>
+<div class="proof"><h3>Resolution proof</h3>
+<p class="big no">NO</p>
+<p>Rule: <code>SOL &gt;= opening price +1% = 58.4173 at 2026-12-12T11:00:00Z</code></p>
+<p>Captured price: <b>$57.9407</b> · read at 2026-12-12T11:04:40+00:00</p>
+<p class="tag">The market closed at 2026-12-12T11:00:00Z. This is the first tick after that (4.7 min later) — the price is the one at capture, and the record says exactly when that was.</p>
+<p class="tag">Chain head at that moment: slot <b>480581718</b>
+(2026-12-12T11:04:01+00:00). The Jupiter quote itself was computed at slot
+<b>480581700</b> (2026-12-12T11:03:57+00:00) — both timestamps come from the chain, not from this server.</p>
+<p>Digest <code>b792898183315326e28668fe90b14d5ce6c4596b1befcca5e8e730cdbd8dc2f5</code></p>
+<pre>{
+ &quot;source&quot;: &quot;jupiter&quot;,
+ &quot;price&quot;: 57.94072031722158,
+ &quot;slot&quot;: 480581700,
+ &quot;head_slot&quot;: 480581718,
+ &quot;captured_at&quot;: &quot;2026-12-12T11:04:02+00:00&quot;
+}
+{
+ &quot;source&quot;: &quot;coingecko&quot;,
+ &quot;price&quot;: 57.93
+}</pre>
+<p style="margin-top:10px">Check it yourself — the record is published as
+<a href="../proofs/sol-h2026121211-p10.json">proofs/sol-h2026121211-p10.json</a>:</p>
+<pre>python -c "import json,hashlib;d=json.load(open('sol-h2026121211-p10.json'));print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"</pre>
+<p style="margin-top:10px">That prints the digest above. Change one digit of the record and it does not.</p></div></div>
 <p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
 Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
 </div>
