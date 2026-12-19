@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-09T00:04:00+00:00",
+ "market": "jup-up-dec09",
+ "outcome": "NO",
+ "price": 0.1985102138256632,
+ "question": "Will JUP be higher at 2026-12-09 00:00 UTC than when this market opened?",
+ "quote_slot_time": "2026-12-09T00:03:41+00:00",
+ "resolved_at": "2026-12-09T00:04:40+00:00",
+ "rule": "JUP >= its opening price 0.234548 at 2026-12-09T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-09T00:04:02+00:00",
+   "head_slot": 479187177,
+   "price": 0.1985102138256632,
+   "slot": 479187089,
+   "source": "jupiter"
+  },
+  {
+   "price": 0.198419,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 0.23454778603074747
+}

@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-10T00:04:02+00:00",
+ "market": "sol-65-dec10",
+ "outcome": "YES",
+ "price": 62.226263969600836,
+ "question": "Will SOL be at or below $65.00 at 2026-12-10 00:00 UTC?",
+ "quote_slot_time": "2026-12-10T00:03:59+00:00",
+ "resolved_at": "2026-12-10T00:04:04+00:00",
+ "rule": "SOL <= 65 at 2026-12-10T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-10T00:04:02+00:00",
+   "head_slot": 479591292,
+   "price": 62.226263969600836,
+   "slot": 479591279,
+   "source": "jupiter"
+  },
+  {
+   "price": 62.28,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 65.0
+}
