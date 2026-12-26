@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap"><div data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" data-strike="0.15" data-op=">=" data-deadline="2026-12-10T00:00:00Z" data-sigma="0.9">
+<p><a href="../">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 4px">Will WIF be at or above $0.15 at 2026-12-10 00:00 UTC?</h1>
+<p class="tag">RESOLVED · closes 2026-12-10T00:00:00Z</p>
+<p class="big" data-role="pct">0%</p>
+<p class="tag">model-implied probability of YES</p>
+<div class="quote"><div class="qy" data-role="yes">YES 0¢</div><div class="qn" data-role="no">NO 100¢</div></div>
+<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,6.1 2.0,8.6 3.9,7.5 5.9,6.9 7.8,8.5 9.8,4.0 11.7,10.6 13.7,11.9 15.6,12.7 17.6,18.1 19.5,15.6 21.5,17.7 23.4,18.4 25.4,27.2 27.3,23.9 29.3,29.6 31.2,32.5 33.2,23.8 35.1,32.6 37.1,33.1 39.0,34.1 41.0,35.1 42.9,37.1 44.9,32.5 46.8,35.2 48.8,35.5 50.7,37.1 52.7,34.1 54.6,27.9 56.6,31.5 58.5,32.8 60.5,31.9 62.4,36.1 64.4,38.9 66.3,36.5 68.3,35.8 70.2,36.1 72.2,33.9 74.1,37.1 76.1,37.2 78.0,40.1 80.0,38.4 82.0,38.4 83.9,40.4 85.9,39.3 87.8,38.1 89.8,43.0 91.7,41.0 93.7,40.4 95.6,40.6 97.6,41.4 99.5,38.8 101.5,40.7 103.4,38.3 105.4,38.4 107.3,37.5 109.3,37.7 111.2,37.8 113.2,36.2 115.1,34.4 117.1,38.4 119.0,34.3 121.0,34.3 122.9,35.0 124.9,34.6 126.8,35.1 128.8,36.8 130.7,37.2 132.7,37.6 134.6,37.4 136.6,35.9 138.5,37.2 140.5,35.5 142.4,33.0 144.4,32.6 146.3,33.7 148.3,40.4 150.2,40.8 152.2,39.7 154.1,41.1 156.1,38.5 158.0,34.4 160.0,38.5 162.0,37.7 163.9,40.2 165.9,36.2 167.8,36.0 169.8,35.6 171.7,38.5 173.7,37.0 175.6,39.9 177.6,33.2 179.5,34.6 181.5,24.2 183.4,26.7 185.4,28.9 187.3,36.6 189.3,35.9 191.2,33.2 193.2,32.1 195.1,29.3 197.1,31.5 199.0,33.3 201.0,42.5 202.9,40.5 204.9,39.1 206.8,39.7 208.8,40.9 210.7,40.0 212.7,29.9 214.6,27.7 216.6,25.3 218.5,22.9 220.5,23.9 222.4,26.6 224.4,24.3 226.3,22.5 228.3,23.0 230.2,21.5 232.2,21.4 234.1,23.2 236.1,21.9 238.0,23.1 240.0,25.8 242.0,26.2 243.9,23.5 245.9,26.9 247.8,21.4 249.8,20.3 251.7,17.4 253.7,19.5 255.6,12.1 257.6,17.2 259.5,20.7 261.5,21.7 263.4,25.4 265.4,23.1 267.3,19.2 269.3,16.4 271.2,13.3 273.2,14.8 275.1,19.7 277.1,22.5 279.0,23.3 281.0,25.7 282.9,25.3 284.9,25.6 286.8,33.2 288.8,32.4 290.7,29.2 292.7,29.7 294.6,31.6 296.6,30.9 298.5,30.7 300.5,33.2 302.4,36.6 304.4,39.1 306.3,43.4 308.3,41.4 310.2,46.4 312.2,49.0 314.1,44.3 316.1,44.0 318.0,44.9 320.0,38.1 322.0,39.3 323.9,37.8 325.9,36.3 327.8,49.4 329.8,51.4 331.7,56.5 333.7,61.4 335.6,64.6 337.6,66.7 339.5,70.0 341.5,65.4 343.4,60.8 345.4,61.7 347.3,59.2 349.3,61.9 351.2,58.9 353.2,57.1 355.1,63.3 357.1,61.6 359.0,61.3 361.0,60.2 362.9,57.8 364.9,55.7 366.8,56.8 368.8,57.0 370.7,56.3 372.7,56.1 374.6,56.3 376.6,54.8 378.5,57.7 380.5,55.1 382.4,57.7 384.4,61.8 386.3,54.4 388.3,57.4 390.2,58.3 392.2,57.3 394.1,58.2 396.1,58.7 398.0,61.7 400.0,62.3 402.0,64.7 403.9,66.6 405.9,67.2 407.8,65.7 409.8,67.0 411.7,68.4 413.7,74.0 415.6,73.1 417.6,73.8 419.5,77.7 421.5,76.2 423.4,72.7 425.4,73.6 427.3,72.9 429.3,73.1 431.2,72.9 433.2,73.0 435.1,73.9 437.1,78.1 439.0,74.4 441.0,74.1 442.9,75.8 444.9,75.0 446.8,74.2 448.8,71.4 450.7,73.0 452.7,69.4 454.6,69.1 456.6,69.8 458.5,67.0 460.5,70.8 462.4,70.0 464.4,70.0 466.3,70.9 468.3,73.9 470.2,72.8 472.2,81.7 474.1,79.0 476.1,77.1 478.0,76.9 480.0,79.1 482.0,80.9 483.9,79.8 485.9,80.7 487.8,77.4 489.8,79.2 491.7,70.3 493.7,72.0 495.6,68.4 497.6,67.7 499.5,70.3 501.5,70.9 503.4,70.7 505.4,72.2 507.3,72.2 509.3,72.6 511.2,75.0 513.2,76.4 515.1,74.7 517.1,74.8 519.0,73.7 521.0,75.8 522.9,78.2 524.9,79.5 526.8,80.9 528.8,79.7 530.7,86.0 532.7,81.2 534.6,80.5 536.6,81.6 538.5,82.4 540.5,75.7 542.4,72.2 544.4,67.1 546.3,63.9 548.3,69.2 550.2,74.3 552.2,73.0 554.1,73.1 556.1,73.5 558.0,73.7 560.0,74.2"/></svg>
+<p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
+<div class="grid">
+<div class="kv"><span>Spot</span><b data-role="spot">$0.11295192</b></div>
+<div class="kv"><span>Strike</span><b>$0.15</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">closed</b></div>
+<div class="kv"><span>Vol (30d, annualised)</span><b>0.9</b></div>
+</div>
+<p class="tag">Resolution rule: <code>WIF >= 0.15</code>
+at <code>2026-12-10T00:00:00Z</code>, read from the Jupiter on-chain price for
+<code>EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm</code> and cross-checked against Coingecko.</p>
+<div class="proof"><h3>Resolution proof</h3>
+<p class="big no">NO</p>
+<p>Rule: <code>WIF &gt;= 0.15 at 2026-12-10T00:00:00Z</code></p>
+<p>Captured price: <b>$0.11613102</b> · read at 2026-12-10T00:04:19+00:00</p>
+<p class="tag">Chain head at that moment: slot <b>479591292</b>
+(2026-12-10T00:04:02+00:00). The Jupiter quote itself was computed at slot
+<b>479591250</b> (2026-12-10T00:03:53+00:00) — both timestamps come from the chain, not from this server.</p>
+<p>Digest <code>742853f68be354b061a66376d6a14ebf735177dd592137d76dbf02f9320df573</code></p>
+<pre>{
+ &quot;source&quot;: &quot;jupiter&quot;,
+ &quot;price&quot;: 0.11613101904461011,
+ &quot;slot&quot;: 479591250,
+ &quot;head_slot&quot;: 479591292,
+ &quot;captured_at&quot;: &quot;2026-12-10T00:04:02+00:00&quot;
+}
+{
+ &quot;source&quot;: &quot;coingecko&quot;,
+ &quot;price&quot;: 0.115742
+}</pre>
+<p style="margin-top:10px">Check it yourself — the record is published as
+<a href="../proofs/wif-015-dec10.json">proofs/wif-015-dec10.json</a>:</p>
+<pre>python -c "import json,hashlib;d=json.load(open('wif-015-dec10.json'));print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"</pre>
+<p style="margin-top:10px">That prints the digest above. Change one digit of the record and it does not.</p></div></div>
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
+  if(!cards.length) return;
+  var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
+  function prob(S,K,sig,sec,op){
+    if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
+    var t=sec/(365*24*3600);
+    if(S<=0||K<=0) return 0.5;
+    var p=ncdf(Math.log(S/K)/(sig*Math.sqrt(t)));
+    return op==='>=' ? p : 1-p;
+  }
+  function left(sec){
+    if(sec<=0) return 'closed';
+    var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+    if(d) return d+'d '+h+'h'; if(h) return h+'h '+m+'m'; return m+'m';
+  }
+  function money(v){
+    if(v>=1000) return '$'+v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+    if(v>=1) return '$'+v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    return '$'+v.toFixed(8).replace(/0+$/,'');
+  }
+  fetch('https://api.jup.ag/price/v3?ids='+mints.join(','))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var now=Date.now();
+      cards.forEach(function(c){
+        var row=d[c.dataset.mint]; if(!row||!row.usdPrice) return;
+        var S=row.usdPrice, K=parseFloat(c.dataset.strike);
+        var sig=parseFloat(c.dataset.sigma||'0.9');
+        var sec=(new Date(c.dataset.deadline).getTime()-now)/1000;
+        var pct=Math.round(prob(S,K,sig,sec,c.dataset.op||'>=')*100);
+        function set(role,val){ var e=c.querySelector('[data-role="'+role+'"]'); if(e) e.textContent=val; }
+        set('pct',pct+'%'); set('yes','YES '+pct+'¢'); set('no','NO '+(100-pct)+'¢');
+        set('spot','spot '+money(S)); set('left',left(sec));
+        var b=c.querySelector('[data-role="bar"]'); if(b) b.style.width=pct+'%';
+      });
+      [].forEach.call(document.querySelectorAll('[data-live]'),function(e){
+        e.textContent='live · '+new Date().toISOString().slice(11,16)+' UTC';
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+</body></html>

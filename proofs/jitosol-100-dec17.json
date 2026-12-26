@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-20T02:26:44+00:00",
+ "market": "jitosol-100-dec17",
+ "outcome": "NO",
+ "price": 78.63349122040401,
+ "question": "Will JitoSOL be at or above $100.00 at 2026-12-17 00:00 UTC?",
+ "quote_slot_time": "2026-12-20T02:26:41+00:00",
+ "resolved_at": "2026-12-20T02:27:23+00:00",
+ "rule": "JitoSOL >= 100 at 2026-12-17T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-20T02:26:45+00:00",
+   "head_slot": 483634561,
+   "price": 78.63349122040401,
+   "slot": 483634549,
+   "source": "jupiter"
+  },
+  {
+   "price": 78.65,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 100.0
+}

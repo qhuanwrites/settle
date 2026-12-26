@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-10T00:04:02+00:00",
+ "market": "jto-025-dec10",
+ "outcome": "NO",
+ "price": 0.1543923569254079,
+ "question": "Will JTO be at or above $0.25 at 2026-12-10 00:00 UTC?",
+ "quote_slot_time": "2026-12-10T00:02:32+00:00",
+ "resolved_at": "2026-12-10T00:04:07+00:00",
+ "rule": "JTO >= 0.25 at 2026-12-10T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-10T00:04:02+00:00",
+   "head_slot": 479591292,
+   "price": 0.1543923569254079,
+   "slot": 479590873,
+   "source": "jupiter"
+  },
+  {
+   "price": 0.15418,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 0.25
+}

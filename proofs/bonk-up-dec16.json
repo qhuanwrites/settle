@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-20T02:26:44+00:00",
+ "market": "bonk-up-dec16",
+ "outcome": "NO",
+ "price": 2.046797716704453e-06,
+ "question": "Will BONK be higher at 2026-12-16 00:00 UTC than when this market opened?",
+ "quote_slot_time": "2026-12-20T02:26:06+00:00",
+ "resolved_at": "2026-12-20T02:27:23+00:00",
+ "rule": "BONK >= its opening price 2.13185e-06 at 2026-12-16T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-20T02:26:45+00:00",
+   "head_slot": 483634561,
+   "price": 2.046797716704453e-06,
+   "slot": 483634390,
+   "source": "jupiter"
+  },
+  {
+   "price": 2.05e-06,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 2.1318493503386545e-06
+}

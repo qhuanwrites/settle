@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-20T02:26:44+00:00",
+ "market": "jto-up-dec16",
+ "outcome": "NO",
+ "price": 0.15295928630502975,
+ "question": "Will JTO be higher at 2026-12-16 00:00 UTC than when this market opened?",
+ "quote_slot_time": "2026-12-20T02:26:30+00:00",
+ "resolved_at": "2026-12-20T02:27:23+00:00",
+ "rule": "JTO >= its opening price 0.233599 at 2026-12-16T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-20T02:26:45+00:00",
+   "head_slot": 483634561,
+   "price": 0.15295928630502975,
+   "slot": 483634497,
+   "source": "jupiter"
+  },
+  {
+   "price": 0.152888,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 0.2335992087937854
+}

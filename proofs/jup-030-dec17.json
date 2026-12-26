@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-20T02:26:44+00:00",
+ "market": "jup-030-dec17",
+ "outcome": "NO",
+ "price": 0.1997288314859724,
+ "question": "Will JUP be at or above $0.30 at 2026-12-17 00:00 UTC?",
+ "quote_slot_time": "2026-12-20T02:26:22+00:00",
+ "resolved_at": "2026-12-20T02:26:48+00:00",
+ "rule": "JUP >= 0.3 at 2026-12-17T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-20T02:26:45+00:00",
+   "head_slot": 483634561,
+   "price": 0.1997288314859724,
+   "slot": 483634463,
+   "source": "jupiter"
+  },
+  {
+   "price": 0.199764,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 0.3
+}
