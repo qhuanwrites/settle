@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will SOL be higher at 2026-12-03 00:00 UTC than when this market opened?</title>
+<meta name="description" content="Prediction markets on Solana prices that resolve themselves, with a proof anyone can check.">
+<style>
+:root{--bg:#080c14;--card:#0f1626;--line:#1d2942;--ink:#e9f0fa;--dim:#8ea3c0;--yes:#3ddc97;--no:#ff6b81;--acc:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.tag{color:var(--dim);font-size:14px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:640px}
+.stats{display:flex;gap:26px;margin:0 0 22px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.m:hover{border-color:#2c3d5e}
+.m .q{font-weight:600;margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.bar{flex:1;min-width:180px;height:8px;background:#16203a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cff,#3ddc97)}
+.quote{display:flex;gap:8px;margin:0 0 14px}
+.qy,.qn{border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.qy{background:#0f2e22;color:#5ce0a5;border:1px solid #1d5a3f}
+.qn{background:#2e1219;color:#ff8f9c;border:1px solid #5a1d2a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.open{background:#12294a;color:#8fc0ff}.res{background:#123a2b;color:#5ce0a5}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv span{display:block;color:var(--dim);font-size:12px;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.proof{background:#0b1a14;border:1px solid #1d4a35;border-radius:14px;padding:16px 18px;margin-top:18px}
+.proof h3{margin:0 0 10px;font-size:15px;color:#7ef0b6}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+pre{background:#060a12;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:10px 0 0}
+.foot{margin-top:34px;color:#5d6f8c;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap"><div data-mint="So11111111111111111111111111111111111111112" data-strike="70.91974466877393" data-op=">=" data-deadline="2026-12-03T00:00:00Z" data-sigma="0.846">
+<p><a href="../">← all markets</a></p>
+<h1 style="font-size:22px;margin:10px 0 4px">Will SOL be higher at 2026-12-03 00:00 UTC than when this market opened?</h1>
+<p class="tag">RESOLVED · closes 2026-12-03T00:00:00Z</p>
+<p class="big" data-role="pct">0%</p>
+<p class="tag">model-implied probability of YES</p>
+<div class="quote"><div class="qy" data-role="yes">YES 0¢</div><div class="qn" data-role="no">NO 100¢</div></div>
+<svg viewBox="0 0 560 90" width="100%" height="90" preserveAspectRatio="none"><polyline fill="none" stroke="#6aa8ff" stroke-width="2" points="0.0,47.0 2.0,46.9 3.9,46.2 5.9,46.0 7.8,46.6 9.8,45.5 11.7,45.1 13.7,44.4 15.6,45.4 17.6,44.9 19.5,45.2 21.5,46.3 23.4,45.6 25.4,45.6 27.3,45.1 29.3,45.2 31.2,44.6 33.2,44.9 35.1,45.5 37.1,46.1 39.0,46.7 41.0,46.1 42.9,46.6 44.9,47.1 46.8,46.3 48.8,46.6 50.7,46.3 52.7,46.7 54.6,46.9 56.6,47.1 58.5,47.3 60.5,47.0 62.4,44.9 64.4,44.8 66.3,45.2 68.3,44.9 70.2,44.2 72.2,45.4 74.1,45.8 76.1,45.1 78.0,45.8 80.0,44.0 82.0,44.4 83.9,44.5 85.9,43.9 87.8,43.0 89.8,43.1 91.7,43.3 93.7,42.1 95.6,42.7 97.6,42.8 99.5,43.0 101.5,42.6 103.4,43.0 105.4,44.1 107.3,45.3 109.3,46.0 111.2,47.7 113.2,48.4 115.1,48.3 117.1,47.2 119.0,46.3 121.0,46.8 122.9,46.9 124.9,45.2 126.8,46.0 128.8,46.3 130.7,44.9 132.7,41.0 134.6,40.7 136.6,40.7 138.5,40.4 140.5,40.9 142.4,43.0 144.4,42.8 146.3,44.7 148.3,44.8 150.2,44.0 152.2,44.7 154.1,43.5 156.1,43.2 158.0,43.4 160.0,43.1 162.0,43.1 163.9,43.8 165.9,44.9 167.8,44.3 169.8,43.9 171.7,44.6 173.7,44.8 175.6,44.8 177.6,44.8 179.5,44.1 181.5,43.8 183.4,43.1 185.4,41.9 187.3,40.5 189.3,40.3 191.2,40.3 193.2,40.9 195.1,40.2 197.1,40.1 199.0,41.2 201.0,40.6 202.9,40.2 204.9,40.7 206.8,40.4 208.8,42.6 210.7,43.0 212.7,41.6 214.6,42.5 216.6,38.8 218.5,37.9 220.5,39.5 222.4,38.8 224.4,40.1 226.3,40.0 228.3,46.0 230.2,43.6 232.2,45.0 234.1,44.2 236.1,44.2 238.0,44.4 240.0,46.2 242.0,50.8 243.9,47.9 245.9,44.1 247.8,45.4 249.8,44.5 251.7,42.4 253.7,38.5 255.6,36.0 257.6,37.0 259.5,38.1 261.5,37.0 263.4,37.5 265.4,38.2 267.3,37.2 269.3,36.5 271.2,41.1 273.2,36.5 275.1,37.0 277.1,33.3 279.0,31.1 281.0,34.6 282.9,34.1 284.9,32.6 286.8,28.6 288.8,27.2 290.7,25.8 292.7,29.6 294.6,35.9 296.6,40.8 298.5,35.9 300.5,42.6 302.4,50.0 304.4,46.6 306.3,48.9 308.3,53.0 310.2,56.8 312.2,54.7 314.1,57.0 316.1,56.5 318.0,59.1 320.0,67.7 322.0,61.7 323.9,63.7 325.9,61.3 327.8,65.6 329.8,62.3 331.7,56.7 333.7,58.6 335.6,60.8 337.6,63.3 339.5,56.8 341.5,57.1 343.4,57.2 345.4,55.2 347.3,54.0 349.3,51.3 351.2,54.4 353.2,51.7 355.1,46.4 357.1,42.6 359.0,43.6 361.0,40.2 362.9,39.2 364.9,42.9 366.8,52.4 368.8,45.5 370.7,46.7 372.7,50.2 374.6,51.8 376.6,51.2 378.5,50.6 380.5,50.7 382.4,49.5 384.4,51.6 386.3,49.5 388.3,50.3 390.2,61.5 392.2,62.2 394.1,59.3 396.1,59.2 398.0,57.8 400.0,50.7 402.0,54.1 403.9,52.7 405.9,52.5 407.8,52.0 409.8,53.2 411.7,54.3 413.7,54.3 415.6,57.4 417.6,42.4 419.5,40.2 421.5,41.0 423.4,33.3 425.4,35.3 427.3,39.3 429.3,38.2 431.2,34.9 433.2,37.9 435.1,40.4 437.1,33.2 439.0,41.9 441.0,45.2 442.9,49.2 444.9,53.5 446.8,64.7 448.8,62.7 450.7,61.5 452.7,62.0 454.6,58.9 456.6,53.0 458.5,43.1 460.5,42.6 462.4,38.4 464.4,25.3 466.3,27.8 468.3,24.2 470.2,25.2 472.2,26.1 474.1,26.8 476.1,24.3 478.0,25.3 480.0,29.5 482.0,36.0 483.9,34.5 485.9,28.6 487.8,22.6 489.8,4.0 491.7,5.5 493.7,8.6 495.6,32.8 497.6,55.1 499.5,55.1 501.5,54.9 503.4,57.1 505.4,53.7 507.3,53.7 509.3,53.9 511.2,43.0 513.2,42.6 515.1,41.0 517.1,48.9 519.0,46.8 521.0,45.7 522.9,50.3 524.9,43.1 526.8,42.8 528.8,45.5 530.7,45.3 532.7,41.6 534.6,41.1 536.6,39.5 538.5,37.2 540.5,34.5 542.4,28.4 544.4,33.4 546.3,35.5 548.3,27.7 550.2,42.0 552.2,54.0 554.1,70.6 556.1,80.1 558.0,86.0 560.0,77.4"/></svg>
+<p class="tag" style="margin-top:-6px">probability, tick by tick — the board refreshes every 10 minutes</p>
+<div class="grid">
+<div class="kv"><span>Spot</span><b data-role="spot">$57.7211</b></div>
+<div class="kv"><span>Opening price</span><b>$70.9197</b></div>
+<div class="kv"><span>Time left</span><b data-role="left">closed</b></div>
+<div class="kv"><span>Vol (30d, annualised)</span><b>0.846</b></div>
+</div>
+<p class="tag">Resolution rule: <code>SOL >= 70.9197</code>
+at <code>2026-12-03T00:00:00Z</code>, read from the Jupiter on-chain price for
+<code>So11111111111111111111111111111111111111112</code> and cross-checked against Coingecko. The strike is the price captured when this market opened (2026-12-02T23:15:10+00:00, slot 476749279), so the rule could not be moved after the fact.</p>
+<div class="proof"><h3>Resolution proof</h3>
+<p class="big no">NO</p>
+<p>Rule: <code>SOL &gt;= its opening price 70.9197 at 2026-12-03T00:00:00Z</code></p>
+<p>Captured price: <b>$70.5149</b> · read at 2026-12-03T00:06:39+00:00</p>
+<p class="tag">Chain head at that moment: slot <b>476763497</b>
+(2026-12-03T00:06:00+00:00). The Jupiter quote itself was computed at slot
+<b>476763478</b> (2026-12-03T00:05:56+00:00) — both timestamps come from the chain, not from this server.</p>
+<p>Digest <code>0ab0bc1475b6852dacb2a37ea6813a116971fc61446fc7b96726275a9b27f850</code></p>
+<pre>{
+ &quot;source&quot;: &quot;jupiter&quot;,
+ &quot;price&quot;: 70.51488794873507,
+ &quot;slot&quot;: 476763478,
+ &quot;head_slot&quot;: 476763497,
+ &quot;captured_at&quot;: &quot;2026-12-03T00:06:01+00:00&quot;
+}
+{
+ &quot;source&quot;: &quot;coingecko&quot;,
+ &quot;price&quot;: 70.55
+}</pre>
+<p style="margin-top:10px">Check it yourself — the record is published as
+<a href="../proofs/sol-up-dec03.json">proofs/sol-up-dec03.json</a>:</p>
+<pre>python -c "import json,hashlib;d=json.load(open('sol-up-dec03.json'));print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())"</pre>
+<p style="margin-top:10px">That prints the digest above. Change one digit of the record and it does not.</p></div></div>
+<p class="foot">Settle · prices from Jupiter's on-chain aggregator, cross-checked against Coingecko.
+Odds are a lognormal model estimate, not a tradable quote. Every resolution is hashed and published.</p>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-mint]'));
+  if(!cards.length) return;
+  var mints=[]; cards.forEach(function(c){ if(mints.indexOf(c.dataset.mint)<0) mints.push(c.dataset.mint); });
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+    return s*y;
+  }
+  function ncdf(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
+  function prob(S,K,sig,sec,op){
+    if(sec<=0){ return (op==='>=' ? S>=K : S<=K) ? 1 : 0; }
+    var t=sec/(365*24*3600);
+    if(S<=0||K<=0) return 0.5;
+    var p=ncdf(Math.log(S/K)/(sig*Math.sqrt(t)));
+    return op==='>=' ? p : 1-p;
+  }
+  function left(sec){
+    if(sec<=0) return 'closed';
+    var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+    if(d) return d+'d '+h+'h'; if(h) return h+'h '+m+'m'; return m+'m';
+  }
+  function money(v){
+    if(v>=1000) return '$'+v.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+    if(v>=1) return '$'+v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    return '$'+v.toFixed(8).replace(/0+$/,'');
+  }
+  fetch('https://api.jup.ag/price/v3?ids='+mints.join(','))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var now=Date.now();
+      cards.forEach(function(c){
+        var row=d[c.dataset.mint]; if(!row||!row.usdPrice) return;
+        var S=row.usdPrice, K=parseFloat(c.dataset.strike);
+        var sig=parseFloat(c.dataset.sigma||'0.9');
+        var sec=(new Date(c.dataset.deadline).getTime()-now)/1000;
+        var pct=Math.round(prob(S,K,sig,sec,c.dataset.op||'>=')*100);
+        function set(role,val){ var e=c.querySelector('[data-role="'+role+'"]'); if(e) e.textContent=val; }
+        set('pct',pct+'%'); set('yes','YES '+pct+'¢'); set('no','NO '+(100-pct)+'¢');
+        set('spot','spot '+money(S)); set('left',left(sec));
+        var b=c.querySelector('[data-role="bar"]'); if(b) b.style.width=pct+'%';
+      });
+      [].forEach.call(document.querySelectorAll('[data-live]'),function(e){
+        e.textContent='live · '+new Date().toISOString().slice(11,16)+' UTC';
+      });
+    })
+    .catch(function(){});
+})();
+</script>
+</body></html>

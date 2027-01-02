@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-09T00:04:00+00:00",
+ "market": "sol-up-dec09",
+ "outcome": "NO",
+ "price": 59.79775739567497,
+ "question": "Will SOL be higher at 2026-12-09 00:00 UTC than when this market opened?",
+ "quote_slot_time": "2026-12-09T00:03:56+00:00",
+ "resolved_at": "2026-12-09T00:04:40+00:00",
+ "rule": "SOL >= its opening price 71.285 at 2026-12-09T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-09T00:04:02+00:00",
+   "head_slot": 479187177,
+   "price": 59.79775739567497,
+   "slot": 479187160,
+   "source": "jupiter"
+  },
+  {
+   "price": 59.77,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 71.28498401666624
+}

@@ -1,0 +1,24 @@
+{
+ "chain_time": "2026-12-20T02:26:44+00:00",
+ "market": "bonk-25e6-dec17",
+ "outcome": "NO",
+ "price": 2.046797716704453e-06,
+ "question": "Will BONK be at or above $0.0000025 at 2026-12-17 00:00 UTC?",
+ "quote_slot_time": "2026-12-20T02:26:06+00:00",
+ "resolved_at": "2026-12-20T02:27:12+00:00",
+ "rule": "BONK >= 2.5e-06 at 2026-12-17T00:00:00Z",
+ "sources": [
+  {
+   "captured_at": "2026-12-20T02:26:45+00:00",
+   "head_slot": 483634561,
+   "price": 2.046797716704453e-06,
+   "slot": 483634390,
+   "source": "jupiter"
+  },
+  {
+   "price": 2.05e-06,
+   "source": "coingecko"
+  }
+ ],
+ "threshold": 2.5e-06
+}
